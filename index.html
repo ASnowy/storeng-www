@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Einar Storeng – Lillestrøm akkurat nå</title>
+<meta name="description" content="Einar Storeng – været og togene i Lillestrøm, og bildene mine.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌦️</text></svg>">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/www.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">Einar Storeng</a>
+  <nav class="site-nav"><a class="active" href="/">Forside</a><a class="" href="/vaer/">Vær</a><a class="" href="/tog/">Tog</a><a href="https://photo.storeng.eu/">Foto ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+  <h1>Lillestrøm, akkurat nå</h1>
+  <p>Været i byen, neste tog inn til Oslo og hjem igjen – og bildene mine.</p>
+</section>
+<div class="tiles3">
+  <a class="big-card" href="/vaer/">
+    <span class="kicker">Været i Lillestrøm</span>
+    <div class="live" id="w-live"><span class="skel">Henter været …</span></div>
+    <div class="d" id="w-day" style="color:var(--fg-muted);font-size:14px"></div>
+    <span class="more">Radar, 48 timer og 7 dager →</span>
+  </a>
+  <a class="big-card" href="/tog/">
+    <span class="kicker">Neste tog</span>
+    <h2>Lillestrøm ⇄ Oslo S</h2>
+    <div class="next" id="t-next"><span class="skel">Henter avganger …</span></div>
+    <span class="more">Alle avganger →</span>
+  </a>
+  <a class="big-card photo" href="https://photo.storeng.eu/" style="--cover:url('https://photo.storeng.eu/photos/architecture/_thumb_IMG_0473.jpg')">
+    <span class="kicker">Foto</span>
+    <h2>Arkitektur, byliv og natur</h2>
+    <span class="more">photo.storeng.eu ↗</span>
+  </a>
+</div>
+<script>
+async function front(){
+  try{
+    const w=await weatherNow(), n=w.now;
+    document.getElementById('w-live').innerHTML=`<img src="${ICON(n.symbol)}" alt=""><div><div class="t">${r1(n.temp)}°</div><div class="d">${esc(sname(n.symbol))} · ${r1(n.wind)} m/s</div></div>`;
+    if(w.today)document.getElementById('w-day').textContent=`I dag: ${Math.round(w.today.min)}° til ${Math.round(w.today.max)}°, ${w.today.precip<0.1?'opphold':r1(w.today.precip)+' mm nedbør'}`;
+  }catch(e){document.getElementById('w-live').innerHTML='<span class="skel">Været er ikke tilgjengelig akkurat nå</span>'}
+  try{
+    const rows=await Promise.all(ROUTES.map(async([k,a,b,src,dst])=>{const r=await departures(src,dst,3);
+      const x=r.deps.find(d=>!d.cancelled);return `<div><span>${a} → ${b}${x?`<br><small style="color:var(--fg-muted)">${esc(x.line)} · spor ${esc(x.platform)}${x.delay>=1?` · +${x.delay} min`:''}</small>`:''}</span><b>${x?hm(x.expected):'–'}</b></div>`}));
+    document.getElementById('t-next').innerHTML=rows.join('');
+  }catch(e){document.getElementById('t-next').innerHTML='<span class="skel">Avgangene er ikke tilgjengelige akkurat nå</span>'}
+}
+front();setInterval(front,60000);
+</script>
+</main>
+<footer class="site-footer">
+  <span>© Einar Storeng · Vær: <a href="https://www.yr.no/">MET Norway / yr</a> (CC BY 4.0) · Tog: <a href="https://entur.no/">Entur</a> (NLOD) · Radar: RainViewer · Kart: Esri, OpenStreetMap</span>
+</footer>
+<script src="/assets/data.js"></script>
+</body>
+</html>
