@@ -28,11 +28,14 @@
 </footer>
 <script src="/assets/data.js"></script>
 <script src="/assets/tog.js"></script>
-<script data-goatcounter="https://storeng-www.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-// Diskret besøksteller (GoatCounter: ingen informasjonskapsler). Vises bare når tallet kan hentes.
-fetch('https://storeng-www.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(j=>{
-  if(j&&j.count)document.getElementById('visits').textContent=j.count+' besøk';}).catch(()=>{});
+// Diskret besøksteller: GoatCounter (storeng-www) via Workeren, så reklameblokkere ikke stopper den. Ingen informasjonskapsler.
+(()=>{const W='https://storeng-tog.einar-storeng.workers.dev';
+  const q=new URLSearchParams({side:location.pathname,fra:document.referrer.startsWith(location.origin)?'':document.referrer,
+    skjerm:[screen.width,screen.height,devicePixelRatio||1].join(',')});
+  fetch(W+'/besok?'+q,{keepalive:true}).catch(()=>{});
+  fetch(W+'/antall').then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&j.count)document.getElementById('visits').textContent=j.count+' besøk';}).catch(()=>{});})();
 </script>
 </body>
 </html>

@@ -46,10 +46,13 @@ tom adresse betyr at togsettene skjules og siden ellers virker som før.
 
 ## Besøksteller
 
-[GoatCounter](https://www.goatcounter.com) (samme konto som fotosiden), kode `storeng-www` – `GC` i sidegeneratoren.
-Ingen informasjonskapsler og ingen personopplysninger, så det trengs ingen samtykkeboks. Totalen vises nesten usynlig
-nederst i bunnteksten (`/counter/TOTAL.json`); krever at *Allow adding visitor counts on your website* er slått på
-i GoatCounter-innstillingene. Statistikk: https://storeng-www.goatcounter.com
+[GoatCounter](https://www.goatcounter.com) (samme konto som fotosiden), kode `storeng-www`. Ingen informasjonskapsler
+og ingen personopplysninger, så det trengs ingen samtykkeboks. Totalen vises nesten usynlig nederst i bunnteksten.
+
+Reklameblokkere (uBlock o.l.) stopper GoatCounter, så både tellingen og visningen går via Workeren under
+nøytrale adresser: `/besok` (registrerer et besøk) og `/antall` (totalen, mellomlagret 5 min). Workeren tar bare imot
+besøk fra storeng.eu. Krever *Allow adding visitor counts on your website* i GoatCounter-innstillingene.
+Statistikk: https://storeng-www.goatcounter.com
 
 ## Kilder og lisenser
 
