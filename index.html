@@ -52,7 +52,8 @@ async function front(){
     document.getElementById('t-next').innerHTML=rows.join('');
   }catch(e){document.getElementById('t-next').innerHTML='<span class="skel">Avgangene er ikke tilgjengelige akkurat nå</span>'}
 }
-front();setInterval(front,60000);
+// data.js lastes nederst på siden, så vent til alle skript er på plass
+addEventListener('DOMContentLoaded',()=>{front();setInterval(front,60000)});
 </script>
 </main>
 <footer class="site-footer">
