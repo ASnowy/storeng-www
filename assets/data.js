@@ -174,7 +174,7 @@ function formation(sits) {
 }
 // ---------- togsett fra Bane NOR (via Cloudflare Worker, se cloudflare/storeng-tog.js) ----------
 // Tom adresse = togsett vises ikke (resten av togsiden virker som før).
-const BNR_PROXY = '';
+const BNR_PROXY = 'https://storeng-tog.einar-storeng.workers.dev';
 const BNR_CODE = {[LIL]: 'LLS', [OSL]: 'OSL'};
 const NS_S = 'http://www.siri.org.uk/siri', NS_TF = 'http://www.funkwerk-itk.com/Siri/TrainFormationExport';
 // {tognummer: [{cars, open, fill, type}, …]} – ett element per togsett (TrainPart), fill = verste belegg 1–5

@@ -42,7 +42,7 @@ tom adresse betyr at togsettene skjules og siden ellers virker som før.
 ### Sette opp Workeren (én gang)
 1. dash.cloudflare.com → *Workers & Pages* → *Create* → *Create Worker*, navn `storeng-tog` → *Deploy*.
 2. *Edit code*, erstatt alt med innholdet i `cloudflare/storeng-tog.js` → *Deploy*.
-3. Legg adressen (`https://storeng-tog.<konto>.workers.dev`) inn i `BNR_PROXY`.
+3. Legg adressen inn i `BNR_PROXY` – i dag `https://storeng-tog.einar-storeng.workers.dev`.
 
 ## Kilder og lisenser
 
