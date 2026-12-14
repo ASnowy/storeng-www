@@ -131,3 +131,7 @@
 .sit{background:rgba(232,181,74,.08);border-left:4px solid var(--warn);border-radius:10px;padding:10px 14px;font-size:14px}
 .sit b{display:block;margin-bottom:3px}
 .err{color:var(--down);padding:12px 20px}
+
+/* ---------- besøksteller: nesten usynlig ---------- */
+.site-footer .visits{display:block;margin-top:6px;font-size:11px;letter-spacing:.06em;opacity:.35;font-variant-numeric:tabular-nums}
+.site-footer .visits:empty{display:none}

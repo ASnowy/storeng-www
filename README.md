@@ -44,6 +44,13 @@ tom adresse betyr at togsettene skjules og siden ellers virker som før.
 2. *Edit code*, erstatt alt med innholdet i `cloudflare/storeng-tog.js` → *Deploy*.
 3. Legg adressen inn i `BNR_PROXY` – i dag `https://storeng-tog.einar-storeng.workers.dev`.
 
+## Besøksteller
+
+[GoatCounter](https://www.goatcounter.com) (samme konto som fotosiden), kode `storeng-www` – `GC` i sidegeneratoren.
+Ingen informasjonskapsler og ingen personopplysninger, så det trengs ingen samtykkeboks. Totalen vises nesten usynlig
+nederst i bunnteksten (`/counter/TOTAL.json`); krever at *Allow adding visitor counts on your website* er slått på
+i GoatCounter-innstillingene. Statistikk: https://storeng-www.goatcounter.com
+
 ## Kilder og lisenser
 
 - Vær: [MET Norway / yr](https://api.met.no/) – CC BY 4.0. MET krever at kall identifiserer seg; fra en nettleser

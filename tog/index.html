@@ -24,8 +24,15 @@
 </main>
 <footer class="site-footer">
   <span>© Einar Storeng · Vær: <a href="https://www.yr.no/">MET Norway / yr</a> (CC BY 4.0) · Tog: <a href="https://entur.no/">Entur</a> (NLOD) · Radar: RainViewer · Kart: Esri, OpenStreetMap</span>
+  <span class="visits" id="visits"></span>
 </footer>
 <script src="/assets/data.js"></script>
 <script src="/assets/tog.js"></script>
+<script data-goatcounter="https://storeng-www.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+// Diskret besøksteller (GoatCounter: ingen informasjonskapsler). Vises bare når tallet kan hentes.
+fetch('https://storeng-www.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(j=>{
+  if(j&&j.count)document.getElementById('visits').textContent=j.count+' besøk';}).catch(()=>{});
+</script>
 </body>
 </html>
