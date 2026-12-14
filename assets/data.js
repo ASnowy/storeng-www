@@ -172,10 +172,52 @@ function formation(sits) {
   }
   return null;
 }
+// ---------- togsett fra Bane NOR (via Cloudflare Worker, se cloudflare/storeng-tog.js) ----------
+// Tom adresse = togsett vises ikke (resten av togsiden virker som før).
+const BNR_PROXY = '';
+const BNR_CODE = {[LIL]: 'LLS', [OSL]: 'OSL'};
+const NS_S = 'http://www.siri.org.uk/siri', NS_TF = 'http://www.funkwerk-itk.com/Siri/TrainFormationExport';
+// {tognummer: [{cars, open, fill, type}, …]} – ett element per togsett (TrainPart), fill = verste belegg 1–5
+function parseFormations(xml) {
+  const doc = new DOMParser().parseFromString(xml, 'application/xml'), out = {};
+  for (const j of doc.getElementsByTagNameNS(NS_S, 'MonitoredVehicleJourney')) {
+    const tn = j.getElementsByTagNameNS(NS_S, 'VehicleRef')[0]?.textContent;
+    const call = j.getElementsByTagNameNS(NS_S, 'MonitoredCall')[0];
+    if (!tn || !call) continue;
+    const sets = [];
+    for (const part of call.getElementsByTagNameNS(NS_TF, 'TrainPart')) {
+      const wagons = [...part.getElementsByTagNameNS(NS_TF, 'Wagon')];
+      if (!wagons.length) continue;
+      const occ = wagons.map(w => w.getAttribute('occupancy')).filter(v => /^\d+$/.test(v || '')).map(Number);
+      const types = [...new Set(wagons.map(w => (w.getAttribute('type') || '').replace(/\D/g, '').slice(0, 2)).filter(Boolean))].sort();
+      sets.push({cars: wagons.length, open: wagons.filter(w => (w.getAttribute('state') || '').toUpperCase() === 'OPEN').length,
+        fill: occ.length ? Math.max(...occ) : null, type: types.join('/')});
+    }
+    if (sets.length) out[tn] = sets;
+  }
+  return out;
+}
+async function formations(src) {
+  const code = BNR_CODE[src];
+  if (!BNR_PROXY || !code) return {};
+  const key = 'bnr:' + code;
+  try { const hit = JSON.parse(sessionStorage.getItem(key) || 'null'); if (hit && Date.now() - hit.t < 60000) return hit.d; } catch (e) { /* ok */ }
+  const r = await fetch(`${BNR_PROXY}/?stasjon=${code}`);
+  if (!r.ok) throw new Error(`togsett: ${r.status}`);
+  const d = parseFormations(await r.text());
+  try { sessionStorage.setItem(key, JSON.stringify({t: Date.now(), d})); } catch (e) { /* ok */ }
+  return d;
+}
+function setName(sets) {
+  const n = (sets || []).filter(s => s.open > 0).length;
+  return !n ? '' : n === 1 ? 'enkelt sett' : n === 2 ? 'dobbelt sett' : `${n} sett`;
+}
+
 async function departures(src, dst, n = 8) {
   const body = JSON.stringify({query: TQ, variables: {id: src}});
-  const d = await getJSON(ENTUR, 20, {method: 'POST', body,
-    headers: {'Content-Type': 'application/json', 'ET-Client-Name': 'storeng-www'}});
+  const [d, form] = await Promise.all([
+    getJSON(ENTUR, 20, {method: 'POST', body, headers: {'Content-Type': 'application/json', 'ET-Client-Name': 'storeng-www'}}),
+    formations(src).catch(() => ({}))]);
   if (d.errors) throw new Error(d.errors[0].message);
   const now = Date.now(), out = [], sits = {};
   for (const c of d.data.stopPlace.estimatedCalls) {
@@ -194,7 +236,7 @@ async function departures(src, dst, n = 8) {
       line: sj.line.publicCode, flytoget: /flytoget/i.test(op) || lp.startsWith('FLY'), to: c.destinationDisplay.frontText,
       train: sj.privateCode, arrival: arrT.toISOString(), arrival_platform: arr.quay.publicCode,
       minutes: Math.round((arrT - dep) / 60000), stops: ai - i - 1, occupancy: c.occupancyStatus || 'noData',
-      formation: formation(c.situations || [])});
+      formation: formation(c.situations || []), sets: form[sj.privateCode] || null});
     if (out.length >= n) break;
   }
   return {deps: out, sits};

@@ -7,6 +7,22 @@ function rel(s) { const m = Math.round((new Date(s) - Date.now()) / 60000); retu
 function el(t, c, h) { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
 function lineCls(l) { l = l.toUpperCase(); return l.startsWith('FLY') ? 'FLY' : l.startsWith('RE') ? 'RE' : l.startsWith('R') ? 'R' : l.startsWith('L') ? 'L' : ''; }
 
+// Togsett: ett lite tog-ikon per sett, farget etter hvor fullt det er; stengte sett er grå
+const FILL = {1: 'Mye plass', 2: 'Noe plass', 3: 'Lite plass', 4: 'Fullt', 5: 'Fullt'};
+const TRAIN = '<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 3h27c4.5 0 8 3.4 9 8v2H2z" fill="currentColor"/>' +
+  '<rect x="5" y="5.5" width="5" height="3.5" rx=".8" fill="#0d0b09" opacity=".75"/><rect x="12.5" y="5.5" width="5" height="3.5" rx=".8" fill="#0d0b09" opacity=".75"/>' +
+  '<rect x="20" y="5.5" width="5" height="3.5" rx=".8" fill="#0d0b09" opacity=".75"/><path d="M28 5.5h2.2c2.4 0 4.3 1.6 5 3.5H28z" fill="#0d0b09" opacity=".75"/>' +
+  '<circle cx="9" cy="14" r="1.6" fill="currentColor"/><circle cx="30" cy="14" r="1.6" fill="currentColor"/></svg>';
+function setsHtml(x) {
+  if (!x.sets || !x.sets.length) return null;
+  const open = x.sets.filter(s => s.open > 0), closed = x.sets.length - open.length;
+  const cars = open.reduce((a, s) => a + s.open, 0), worst = Math.max(0, ...open.map(s => s.fill || 0));
+  const icons = x.sets.map(s => `<span class="trn ${s.open > 0 ? 'f' + (s.fill || 0) : 'closed'}" title="${s.open > 0
+    ? `Togsett${s.type ? ' type ' + s.type : ''} · ${s.open} vogner${s.fill ? ' · ' + FILL[s.fill] : ''}` : `Stengt sett (${s.cars} vogner)`}">${TRAIN}</span>`).join('');
+  const name = setName(x.sets);
+  return `<div class="trns" title="${name}">${icons}</div><div class="occlbl">${name[0].toUpperCase() + name.slice(1)} · ${cars} vogner${closed ? ` · ${closed} stengt` : ''}${worst ? ` · ${FILL[worst]}` : ''}</div>`;
+}
+
 async function loadTrains() {
   const box = document.getElementById('wrap'), sitsBox = document.getElementById('sits');
   const res = await Promise.all(ROUTES.map(async ([key, a, b, src, dst]) => {
@@ -32,9 +48,9 @@ async function loadTrains() {
         (x.formation ? `<span class="tag short">⚠ ${esc(x.formation)}</span>` : '');
       row.append(el('div', 'mid', `<b><span class="ln ${lineCls(x.line)}">${esc(x.line)}</span>${esc(x.to)}</b>${tags}
         <div class="sub2">${x.minutes} min · fremme ${hm(x.arrival)} spor ${esc(x.arrival_platform)}${late ? ` · <span class="${cls}">+${x.delay} min</span>` : ''}${x.realtime ? '' : ' · rutetid'}</div>`));
-      const o = OCC[x.occupancy] || OCC.noData;
+      const o = OCC[x.occupancy] || OCC.noData, sh = setsHtml(x);
       row.append(el('div', 'right', `<div class="spor"><span>spor</span>${esc(x.platform)}</div>` +
-        (o[0] ? `<div class="occ o${o[0]}" title="${o[1]}"><i></i><i></i><i></i><i></i></div><div class="occlbl">${o[1]}</div>` : '')));
+        (sh || (o[0] ? `<div class="occ o${o[0]}" title="${o[1]}"><i></i><i></i><i></i><i></i></div><div class="occlbl">${o[1]}</div>` : ''))));
       d.append(row);
     });
     box.append(d);

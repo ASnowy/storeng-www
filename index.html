@@ -48,7 +48,7 @@ async function front(){
   }catch(e){document.getElementById('w-live').innerHTML='<span class="skel">Været er ikke tilgjengelig akkurat nå</span>'}
   try{
     const rows=await Promise.all(ROUTES.map(async([k,a,b,src,dst])=>{const r=await departures(src,dst,3);
-      const x=r.deps.find(d=>!d.cancelled);return `<div><span>${a} → ${b}${x?`<br><small style="color:var(--fg-muted)">${esc(x.line)} · spor ${esc(x.platform)}${x.delay>=1?` · +${x.delay} min`:''}</small>`:''}</span><b>${x?hm(x.expected):'–'}</b></div>`}));
+      const x=r.deps.find(d=>!d.cancelled);return `<div><span>${a} → ${b}${x?`<br><small style="color:var(--fg-muted)">${esc(x.line)} · spor ${esc(x.platform)}${x.sets?` · ${setName(x.sets)}`:''}${x.delay>=1?` · +${x.delay} min`:''}</small>`:''}</span><b>${x?hm(x.expected):'–'}</b></div>`}));
     document.getElementById('t-next').innerHTML=rows.join('');
   }catch(e){document.getElementById('t-next').innerHTML='<span class="skel">Avgangene er ikke tilgjengelige akkurat nå</span>'}
 }

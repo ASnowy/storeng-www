@@ -18,6 +18,7 @@ assets/data.js    henting: MET Norway / yr (vær) og Entur (tog)
 assets/vaer.js    værsiden: himmelscene, fliser, kart med radar, 90 min nedbør, 7 dager, 48 timer
 assets/tog.js     togsiden
 CNAME             www.storeng.eu
+cloudflare/       Worker som henter togsett fra Bane NOR (kjører hos Cloudflare, ikke på GitHub Pages)
 ```
 
 ## Værsiden
@@ -33,7 +34,15 @@ CNAME             www.storeng.eu
 
 Regiontog, flytog og fjerntog som stopper både på Lillestrøm og Oslo S (ikke L1, som stopper overalt):
 sanntid, forsinkelser, innstillinger, spor, ledige seter og avvik fra Entur.
-Statussiden hjemme viser også togsett og vogner fra Bane NOR. Den feeden tillater ikke kall fra nettsider, så den er utelatt her.
+Togsett og vogner kommer fra Bane NORs åpne SIRI-data (NLOD). Bane NOR tillater ikke kall direkte fra nettsider,
+så de går via en liten Cloudflare Worker: `cloudflare/storeng-tog.js`. Den slipper bare gjennom Lillestrøm og Oslo S,
+svarer bare storeng.eu og mellomlagrer i 60 sekunder. Adressen står i `BNR_PROXY` øverst i togdelen av `assets/data.js`;
+tom adresse betyr at togsettene skjules og siden ellers virker som før.
+
+### Sette opp Workeren (én gang)
+1. dash.cloudflare.com → *Workers & Pages* → *Create* → *Create Worker*, navn `storeng-tog` → *Deploy*.
+2. *Edit code*, erstatt alt med innholdet i `cloudflare/storeng-tog.js` → *Deploy*.
+3. Legg adressen (`https://storeng-tog.<konto>.workers.dev`) inn i `BNR_PROXY`.
 
 ## Kilder og lisenser
 
