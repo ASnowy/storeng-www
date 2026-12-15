@@ -110,6 +110,7 @@
 .tm s{font-size:13px;color:var(--fg-muted);font-weight:500;display:block;margin-bottom:2px}
 .late{color:var(--warn)}.vlate{color:var(--down)}
 .mid b{font-weight:600}.mid .sub2{color:var(--fg-muted);font-size:13px;margin-top:3px}
+.mid .nt{color:var(--fg-muted);font-size:12px;margin-top:2px;opacity:.85}.mid .nt b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
 .ln{display:inline-block;min-width:44px;text-align:center;font-weight:800;font-size:13px;padding:3px 7px;border-radius:6px;margin-right:8px;color:#fff;background:#5a5047}
 .ln.L{background:#2f6f8f}.ln.R{background:#c2410c}.ln.RE{background:#b91c1c}.ln.FLY{background:#6d28d9}
 .tag{font-size:11px;padding:2px 7px;border-radius:99px;font-weight:700;margin-left:6px;vertical-align:1px;white-space:nowrap}

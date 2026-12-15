@@ -152,6 +152,7 @@ const r0 = v => v == null ? '–' : Math.round(v).toLocaleString('no-NO');
 // ---------- tog (Entur Journey Planner v3) ----------
 const ENTUR = 'https://api.entur.io/journey-planner/v3/graphql';
 const LIL = 'NSR:StopPlace:62339', OSL = 'NSR:StopPlace:59872';
+const NT = 'NSR:StopPlace:58404';   // Nationaltheatret: avgangstid der vises under tog Oslo S → Lillestrøm som kommer vestfra
 const ROUTES = [['lil-osl', 'Lillestrøm', 'Oslo S', LIL, OSL], ['osl-lil', 'Oslo S', 'Lillestrøm', OSL, LIL]];
 const TQ = `query($id:String!){ stopPlace(id:$id){
  estimatedCalls(numberOfDepartures:60, timeRange:14400, whiteListedModes:[rail], includeCancelledTrips:true){
@@ -159,7 +160,7 @@ const TQ = `query($id:String!){ stopPlace(id:$id){
   quay{ publicCode } destinationDisplay{ frontText }
   situations{ id summary{ value language } description{ value language } }
   serviceJourney{ id privateCode line{ publicCode operator{ name } }
-   estimatedCalls{ quay{ publicCode stopPlace{ id parent{ id } } } aimedArrivalTime expectedArrivalTime cancellation forAlighting } }
+   estimatedCalls{ quay{ publicCode stopPlace{ id parent{ id } } } aimedArrivalTime expectedArrivalTime aimedDepartureTime expectedDepartureTime cancellation forAlighting } }
  } } }`;
 const isStop = (s, sp) => s.id === sp || s.parent?.id === sp;
 const txt = ml => !ml || !ml.length ? '' : (ml.find(m => /^(no|nb)/.test(m.language || '')) || ml[0]).value;
@@ -230,13 +231,22 @@ async function departures(src, dst, n = 8) {
     if (dep < now - 60000) continue;
     const aimed = new Date(c.aimedDepartureTime), arrT = new Date(arr.expectedArrivalTime || arr.aimedArrivalTime);
     const op = sj.line.operator?.name || '';
+    // Nationaltheatret før Oslo S (bare tog som kommer vestfra; tog som starter på Oslo S har ingen)
+    let nt = null;
+    if (src === OSL) {
+      const n = calls.slice(0, i).find(x => isStop(x.quay.stopPlace, NT));
+      if (n && (n.expectedDepartureTime || n.aimedDepartureTime)) {
+        const na = new Date(n.aimedDepartureTime || n.expectedDepartureTime), ne = new Date(n.expectedDepartureTime || n.aimedDepartureTime);
+        nt = {time: ne.toISOString(), delay: Math.round((ne - na) / 60000), platform: n.quay.publicCode || ''};
+      }
+    }
     for (const s of c.situations || []) sits[s.id] = {summary: txt(s.summary), description: txt(s.description)};
     out.push({aimed: aimed.toISOString(), expected: dep.toISOString(), delay: Math.round((dep - aimed) / 60000),
       realtime: c.realtime, cancelled: !!(c.cancellation || arr.cancellation), platform: c.quay.publicCode,
       line: sj.line.publicCode, flytoget: /flytoget/i.test(op) || lp.startsWith('FLY'), to: c.destinationDisplay.frontText,
       train: sj.privateCode, arrival: arrT.toISOString(), arrival_platform: arr.quay.publicCode,
       minutes: Math.round((arrT - dep) / 60000), stops: ai - i - 1, occupancy: c.occupancyStatus || 'noData',
-      formation: formation(c.situations || []), sets: form[sj.privateCode] || null});
+      formation: formation(c.situations || []), sets: form[sj.privateCode] || null, nt});
     if (out.length >= n) break;
   }
   return {deps: out, sits};

@@ -47,7 +47,9 @@ async function loadTrains() {
         (x.stops >= 3 ? `<span class="tag slow">${x.stops} stopp</span>` : '') +
         (x.formation ? `<span class="tag short">⚠ ${esc(x.formation)}</span>` : '');
       row.append(el('div', 'mid', `<b><span class="ln ${lineCls(x.line)}">${esc(x.line)}</span>${esc(x.to)}</b>${tags}
-        <div class="sub2">${x.minutes} min · fremme ${hm(x.arrival)} spor ${esc(x.arrival_platform)}${late ? ` · <span class="${cls}">+${x.delay} min</span>` : ''}${x.realtime ? '' : ' · rutetid'}</div>`));
+        <div class="sub2">${x.minutes} min · fremme ${hm(x.arrival)} spor ${esc(x.arrival_platform)}${late ? ` · <span class="${cls}">+${x.delay} min</span>` : ''}${x.realtime ? '' : ' · rutetid'}</div>` +
+        (x.nt ? `<div class="nt">↳ Nationaltheatret <b>${hm(x.nt.time)}</b>${x.nt.platform ? ` spor ${esc(x.nt.platform)}` : ''}` +
+          `${x.nt.delay >= 1 ? ` <span class="${x.nt.delay >= 5 ? 'vlate' : 'late'}">+${x.nt.delay}</span>` : ''}</div>` : '')));
       const o = OCC[x.occupancy] || OCC.noData, sh = setsHtml(x);
       row.append(el('div', 'right', `<div class="spor"><span>spor</span>${esc(x.platform)}</div>` +
         (sh || (o[0] ? `<div class="occ o${o[0]}" title="${o[1]}"><i></i><i></i><i></i><i></i></div><div class="occlbl">${o[1]}</div>` : ''))));

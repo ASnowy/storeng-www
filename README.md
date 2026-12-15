@@ -34,6 +34,8 @@ cloudflare/       Worker som henter togsett fra Bane NOR (kjører hos Cloudflare
 
 Regiontog, flytog og fjerntog som stopper både på Lillestrøm og Oslo S (ikke L1, som stopper overalt):
 sanntid, forsinkelser, innstillinger, spor, ledige seter og avvik fra Entur.
+Oslo S → Lillestrøm viser også avgangen fra Nationaltheatret som liten undertekst (`NT` i `assets/data.js`),
+for tog som kommer vestfra og går innom der.
 Togsett og vogner kommer fra Bane NORs åpne SIRI-data (NLOD). Bane NOR tillater ikke kall direkte fra nettsider,
 så de går via en liten Cloudflare Worker: `cloudflare/storeng-tog.js`. Den slipper bare gjennom Lillestrøm og Oslo S,
 svarer bare storeng.eu og mellomlagrer i 60 sekunder. Adressen står i `BNR_PROXY` øverst i togdelen av `assets/data.js`;
