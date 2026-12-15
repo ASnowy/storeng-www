@@ -67,4 +67,5 @@ Statistikk: https://storeng-www.goatcounter.com
 ## Publisering
 
 GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / root*. Custom domain `www.storeng.eu`
-(DNS: `www` CNAME → `asnowy.github.io`, som allerede er satt opp). Endringer er live et minutt etter push.
+(DNS: `www` CNAME → `asnowy.github.io`). `storeng.eu` uten www har GitHubs A/AAAA-adresser, så GitHub sender den
+videre til www og har sertifikat for begge navnene. Endringer er live et minutt etter push.
