@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kvartal 6 · Trehus, hager og en plan i Lillestrøm</title>
+<meta name="description" content="Hva som står i Kvartal 6 i Lillestrøm i dag, og hva planinitiativet fra 2026 foreslår. Basert på sakspapirene, med kilder.">
+<meta property="og:title" content="Kvartal 6 · Trehus, hager og en plan i Lillestrøm">
+<meta property="og:description" content="Hva som står i kvartalet i dag, og hva planen foreslår å gjøre med det.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.storeng.eu/kvartal6/img/torvgata-rode-hus.jpg">
+<meta property="og:url" content="https://www.storeng.eu/kvartal6/">
+<link rel="canonical" href="https://www.storeng.eu/kvartal6/">
+<style>
+:root{
+  --bg:#f7f3e8; --ink:#1f3a30; --muted:#51645a; --line:#c9d1c3;
+  --brick:#a2432a; --brick-soft:#f0ddd3; --green:#2f6b4f; --green-soft:#dfe9dd;
+  --dark:#16362c; --dark-ink:#fbf6e6; --amber:#ffd9a3;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 var(--serif)}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--brick)}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.wrap{width:min(92%,1120px);margin-inline:auto}
+.narrow{max-width:680px;margin-inline:auto}
+.eyebrow{font:700 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brick)}
+.dark .eyebrow,.hero .eyebrow{color:var(--amber)}
+h1,h2,h3{font-weight:400;line-height:1.08;letter-spacing:-.03em;margin:.3em 0}
+h1{font-size:clamp(64px,13vw,160px)}
+h2{font-size:clamp(34px,5vw,60px)}
+h3{font-size:25px;letter-spacing:-.015em;line-height:1.2}
+p{margin:0 0 1em}
+small,.meta{font:14px/1.5 var(--sans);color:var(--muted)}
+.dark .meta,.dark small{color:#c9d8cb}
+section{padding:clamp(48px,7vw,96px) 0}
+
+/* topp */
+.bar{position:sticky;top:0;z-index:10;background:rgba(247,243,232,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);font:15px/1.4 var(--sans)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 0}
+.bar .brand{font:700 20px var(--serif);text-decoration:none}
+.bar nav{display:flex;gap:18px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--brick);text-decoration:underline}
+
+/* hero */
+.hero{position:relative;isolation:isolate;color:#fff;background:var(--dark);min-height:72vh;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(8deg,rgba(14,32,24,.93) 8%,rgba(14,32,24,.25) 62%,transparent)}
+.hero .wrap{padding:12vw 0 5vw}
+.hero p.lead{font-size:clamp(21px,2.4vw,33px);line-height:1.32;max-width:27em;margin:.4em 0 0}
+
+/* fakta-stripe */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0;padding:0;list-style:none}
+.facts li{padding:22px 20px;border-left:1px solid var(--line)}
+.facts li:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:400 clamp(34px,4vw,52px)/1 var(--serif);letter-spacing:-.03em;color:var(--brick)}
+.facts span{display:block;margin-top:8px;font:14px/1.45 var(--sans);color:var(--muted)}
+
+/* artikkel */
+.prose{max-width:680px}
+.prose.intro>p:first-of-type:first-letter{float:left;font-size:3.6em;line-height:.88;padding:.06em .1em 0 0;color:var(--brick)}
+.note{font:15px/1.55 var(--sans);background:var(--green-soft);border-left:4px solid var(--green);padding:14px 18px;margin:1.6em 0;color:#1d3b2e}
+.note.warn{background:var(--brick-soft);border-color:var(--brick);color:#4a1f12}
+.source{font:13px/1.5 var(--sans);color:var(--muted);margin-top:1.4em}
+
+/* skjematisk kart */
+.plan{display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:auto auto auto;gap:8px;margin:34px 0 10px;font:14.5px/1.45 var(--sans)}
+.cell{padding:14px 16px;border-radius:4px;border:1px solid transparent}
+.cell b{display:block;font:700 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.keep{background:var(--green-soft);border-color:#b7ccb6}
+.keep b{color:#1f5a3f}
+.build{background:var(--brick-soft);border-color:#e1bfae}
+.build b{color:var(--brick)}
+.court{background:#e8efd9;border:1px dashed #98b07c;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.court b{color:#4b6b2a}
+.n{grid-column:1/4;text-align:center}
+.w{grid-column:1;grid-row:2}
+.c{grid-column:2;grid-row:2}
+.e{grid-column:3;grid-row:2}
+.s{grid-column:1/3;grid-row:3}
+.se{grid-column:3;grid-row:3}
+.plan-cap{font:13px/1.5 var(--sans);color:var(--muted)}
+
+/* gater */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:34px}
+.cards>div{border-top:1px solid var(--line);padding-top:16px}
+.cards p{font-size:17px;line-height:1.6}
+
+/* hus */
+.dark{background:var(--dark);color:var(--dark-ink)}
+.dark a:hover{color:var(--amber)}
+details{border-top:1px solid rgba(251,246,230,.25);padding:4px 0}
+details:last-of-type{border-bottom:1px solid rgba(251,246,230,.25)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;font:clamp(22px,2.6vw,31px)/1.2 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";order:3;font:300 28px/1 var(--sans);color:var(--amber);padding-left:4px}
+details[open] summary:after{content:"–"}
+summary:hover{color:var(--amber)}
+.tag{font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:99px;white-space:nowrap;order:2}
+.vk2{background:var(--amber);color:#4a2a05}
+.vk4{border:1px solid rgba(251,246,230,.5);color:var(--dark-ink)}
+details p{max-width:650px;font-size:17px;margin:0 0 18px}
+summary span:first-child{order:1;flex:1}
+
+/* bilder */
+figure{margin:0}
+figcaption{font:14px/1.5 var(--sans);color:var(--muted);padding:10px 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair img,.wide img{border-radius:3px}
+
+/* kommunen */
+.asks{padding:0;list-style:none;margin:1.2em 0}
+.asks li{padding:12px 0 12px 34px;position:relative;border-top:1px solid var(--line);font-size:18px}
+.asks li:last-child{border-bottom:1px solid var(--line)}
+.asks li:before{content:"→";position:absolute;left:0;color:var(--brick);font-family:var(--sans)}
+
+/* tidslinje */
+.tl{list-style:none;margin:30px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 24px 26px;font-size:18px}
+.tl li:before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
+.tl li.next:before{border-style:dashed;border-color:var(--brick)}
+.tl b{font:700 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.tl li.next b{color:var(--brick)}
+
+ul.src{font:15px/1.6 var(--sans);padding-left:20px}
+ul.src li{margin-bottom:6px}
+.links a{display:inline-block;margin:4px 14px 4px 0;font:15px var(--sans)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font:14px/1.6 var(--sans);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .facts{grid-template-columns:1fr 1fr}
+  .facts li:nth-child(3){border-left:0;padding-left:0}
+  .facts li:nth-child(n+3){border-top:1px solid var(--line)}
+  .cards{grid-template-columns:1fr}
+  .plan{display:flex;flex-direction:column}
+  .pair{grid-template-columns:1fr}
+  body{font-size:18px}
+  .bar nav{gap:12px;font-size:14px}
+  .hero{min-height:60vh}
+}
+@media print{.bar{position:static}.hero{min-height:0;color:#000;background:none}.hero:before,.hero>img{display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/">Einar Storeng</a>
+    <nav aria-label="På denne siden">
+      <a href="#planen">Planen</a>
+      <a href="#gatene">Gatene</a>
+      <a href="#husene">Husene</a>
+      <a href="#hagene">Hagene</a>
+      <a href="#videre">Veien videre</a>
+      <a href="#kilder">Kilder</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <img src="img/torvgata-rode-hus.jpg" alt="Rødt trehus med hvite vinduskarmer mellom trær, ved siden av et lyst trehus i Torvgata">
+  <div class="wrap">
+    <div class="eyebrow">Lillestrøm &nbsp;/&nbsp; Lokalhistorie og plansak</div>
+    <h1>Kvartal 6</h1>
+    <p class="lead">Trehus, hager og en reguleringsplan. Hva som står i kvartalet i dag, og hva planen foreslår å gjøre med det.</p>
+  </div>
+</div>
+
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="prose intro">
+      <p>Går du inn Torvgata i Lillestrøm, kommer du til en rekke trehus der kulturminnevernplanen for Skedsmo daterer noen til omkring 1860. Det er samme tiåret som byen vokste fram rundt jernbanen og dampsagene. Mellom gavlene ser du hager og store trær som strekker seg et godt stykke inn i kvartalet.</p>
+      <p>I kommunens sakspapirer heter området Kvartal 6. Det er avgrenset av Torvgata, Brandvoldgata, Voldgata og Adolph Tidemands gate. Sommeren 2026 la arkitektfirmaet Sweco, på vegne av ØIE AS, fram et planinitiativ for ny bebyggelse her. Denne siden samler det jeg har funnet i sakspapirene og skiller mellom det dokumentene sier og det som fortsatt er åpent.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <ul class="facts" aria-label="Hovedtall fra planinitiativet">
+      <li><b>ca. 130</b><span>nye boliger i planinitiativet</span></li>
+      <li><b>3–7</b><span>etasjer i ny bebyggelse</span></li>
+      <li><b>4</b><span>hus mot Torvgata bevares, 3 av dem er verneklasse 2</span></li>
+      <li><b>8. nov.</b><span>2026: fristen for innspill til oppstart gikk ut</span></li>
+    </ul>
+    <p class="source">Kilder: Planinitiativ 2. juli 2026, Stedsanalyse 2. juli 2026, Varsel om oppstart 9. oktober 2026.</p>
+  </div>
+</section>
+
+<figure class="wide wrap" style="padding-bottom:0">
+  <img src="img/torvgata-bjork.jpg" alt="En stor bjørk og et lavt gjerde langs Torvgata, med trehus på hver side" loading="lazy">
+  <figcaption>Fra gata, 1. oktober 2026. Mellom husene kan du følge hagene et stykke innover i kvartalet.</figcaption>
+</figure>
+
+<!-- PLANEN -->
+<section id="planen">
+  <div class="wrap">
+    <div class="eyebrow">01 &nbsp;/&nbsp; Planen</div>
+    <h2>Hva planinitiativet foreslår</h2>
+    <div class="prose" style="">
+      <p>Planområdet er på rundt 20 dekar og består av 19 eiendommer, ifølge Sweco. I dag står det et fire etasjers kontor- og boligbygg mot Adolph Tidemands gate. Resten av kvartalet er frittliggende småhus og uthus.</p>
+      <p>Forslaget er et delvis åpent kvartal med ny blokkbebyggelse som skjerm mot gatene og et sammenhengende, bilfritt gårdsrom på innsiden. Mot Torvgata bevares fire småhus, og tre av dem er vurdert som verneverdige. Langs Brandvoldgata og Voldgata skal all eksisterende bebyggelse fjernes. Boligbyggene får høyder fra 3 til 6 etasjer pluss loft, og de høyeste har saltak. På hjørnet Voldgata/Adolph Tidemands gate planlegges et nytt næringsbygg på 7 etasjer. Parkeringen legges under bakken.</p>
+    </div>
+
+    <div class="plan" role="group" aria-label="Skjematisk oversikt over kvartalet">
+      <div class="cell keep n"><b>Torvgata</b>4 frittliggende småhus bevares. Tre av dem har verneklasse 2.</div>
+      <div class="cell build w"><b>Brandvoldgata</b>Ny blokkbebyggelse, 3–5 etasjer. Eksisterende hus fjernes i forslaget, blant dem tre med verneklasse 4.</div>
+      <div class="cell court c"><b>Gårdsrom</b>Bilfritt og grønt. Parkering under bakken. Kommunen har pekt ut eika i Brandvoldgata 22 som landemerke.</div>
+      <div class="cell keep e"><b>Adolph Tidemands gate</b>Eksisterende 4-etasjers bygg med næring og bolig bevares i nåværende form.</div>
+      <div class="cell build s"><b>Voldgata</b>Ny blokkbebyggelse med næring i første etasje. 3–6 etasjer pluss loft.</div>
+      <div class="cell build se"><b>Hjørnet</b>Nytt næringsbygg, 7 etasjer.</div>
+    </div>
+    <p class="plan-cap">Skjematisk oversikt, ikke i målestokk. Den viser hvilken side av kvartalet forslaget gjelder, ikke nøyaktig plassering av byggene.</p>
+
+    <div class="prose" style=";margin-top:30px">
+      <div class="note warn"><strong>Dette er et forslag, ikke et vedtak.</strong> Planinitiativet beskriver hva forslagsstilleren ønsker. Kommunen har ikke tatt stilling til planen, og høydene kan endres underveis.</div>
+    </div>
+    <p class="source">Kilder: Planinitiativ s. 1–4. Stedsanalyse (høyder og næringsbygg). Referat fra oppstartsmøtet, PLAN-24/02038-7 (eika).</p>
+  </div>
+</section>
+
+<!-- GATENE -->
+<section id="gatene" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">02 &nbsp;/&nbsp; Gatehistorie</div>
+    <h2>Torv, tømmer og flom</h2>
+    <div class="prose" style="">
+      <p>Da Hovedbanen åpnet i 1854, lå stasjonen ved Lille Strøm gård i Rælingen. I 1862 ble den flyttet over Nitelva til Måsan på østsiden, og navnet Lillestrøm fulgte med. Her lå torvmyr og noen husmannsplasser. Sletta ble ofte satt under vann om våren, men elva ga tømmer til dampsagene som gjorde stedet til en by.</p>
+    </div>
+    <div class="cards">
+      <div>
+        <h3>Torvgata</h3>
+        <p>Gata het først Nordre gate, og navnet Torvgata kom senere. Det henger trolig sammen med torvdriften på Måsan, hvor det gikk tralleskinner til jernbanestasjonen.</p>
+      </div>
+      <div>
+        <h3>Brandvoldgata</h3>
+        <p>Gata fikk navn i 1888. Navnet minner om Brandvalsaga, Lillestrøms første dampdrevne sagbruk. Det var ferdig senhøstes 1859 og kom i drift 1. januar 1860.</p>
+      </div>
+      <div>
+        <h3>Voldgata</h3>
+        <p>Voldgata var blant de fire første gatene som ble stukket ut i Lillestrøm, i 1879, sammen med Jernbanegata, Nesgata og Strandgata. Navnet peker mot en voll, og Måsan var utsatt for flom fra elvene.</p>
+      </div>
+    </div>
+    <p class="source">Kilder: Lokalhistoriewiki (Gate- og veinavn i Lillestrøm, Offisielle gate- og veinavn i Lillestrøm, Brandvalsaga, Lillestrøm Torvstrøfabrik, Flisbyen). Store norske leksikon, «Lillestrøm – by». Stedsanalysen s. 6 for 1854.</p>
+  </div>
+</section>
+
+<!-- HUSENE -->
+<div class="dark">
+<section id="husene">
+  <div class="wrap">
+    <div class="eyebrow">03 &nbsp;/&nbsp; Husregisteret</div>
+    <h2>Sju hus med verneklasse</h2>
+    <div class="prose" style="">
+      <p>Syv bygninger i planområdet har verneklasse i Skedsmo kommunes kulturminnevernplan fra 2010. Åpne en adresse for å lese hva registeret og planinitiativet sier om huset. Dateringene er anslag fra registeret, og husnumre kan ha endret seg siden.</p>
+    </div>
+
+    <details>
+      <summary><span>Torvgata 16</span><span class="tag vk2">Klasse 2</span></summary>
+      <p>Bolighus, datert til «ca. 1860». Det er blant de to eldste husene i oversikten. Torvgata-rekken bevares i planinitiativet.</p>
+    </details>
+    <details>
+      <summary><span>Torvgata 18</span><span class="tag vk2">Klasse 2</span></summary>
+      <p>Bolighus fra sent 1800-tall. Torvgata-rekken bevares i planinitiativet.</p>
+    </details>
+    <details>
+      <summary><span>Torvgata 20 A</span><span class="tag vk2">Klasse 2</span></summary>
+      <p>Bolighus, datert til «ca. 1860». Bokstaven A står i den eldre husregistreringen, så den er verdt å ha med når du leter etter huset på gamle kart.</p>
+    </details>
+    <details>
+      <summary><span>Torvgata 22</span><span class="tag vk4">Klasse 4</span></summary>
+      <p>Bolighus fra sent 1800-tall. Registeret beskriver det som sterkt ombygd. Klasse 4 gjelder bygg som er endret, men som er en del av et verdifullt miljø.</p>
+    </details>
+    <details>
+      <summary><span>Brandvoldgata 3</span><span class="tag vk4">Klasse 4</span></summary>
+      <p>Bolighus. Registeret oppgir ikke byggeår. Planinitiativet foreslår ny blokkbebyggelse langs Brandvoldgata. Kommunen har bedt om at et alternativ med bevaring av Brandvoldgata 3, 5 A, 5 B, 5 C og 7 blir utredet.</p>
+    </details>
+    <details>
+      <summary><span>Brandvoldgata 5 a</span><span class="tag vk4">Klasse 4</span></summary>
+      <p>Bolighus. Registeret oppgir ikke byggeår. Se omtalen av Brandvoldgata 3 om hva planen og kommunen sier om rekka.</p>
+    </details>
+    <details>
+      <summary><span>Brandvoldgata 7</span><span class="tag vk4">Klasse 4</span></summary>
+      <p>Bolighus. Registeret oppgir ikke byggeår. Se omtalen av Brandvoldgata 3 om hva planen og kommunen sier om rekka.</p>
+    </details>
+
+    <div class="prose" style=";margin-top:34px">
+      <div class="note" style="background:rgba(251,246,230,.08);border-color:var(--amber);color:var(--dark-ink)"><strong>Om verneklassene.</strong> Klasse 2 er kulturminner og kulturmiljøer med stor lokal eller regional betydning, som bør sikres gjennom regulering. Klasse 4 er kulturminner med lokal betydning som er endret, men som er en del av et verdifullt miljø. Klassene er vurderinger i kulturminnevernplanen. Hva en reguleringsplan sier om et hus, er et eget spørsmål.</div>
+    </div>
+    <p class="meta">Kilder: Stedsanalyse s. 7 (utdrag av Kulturminnevernplan for Skedsmo, 2010). Referat fra oppstartsmøtet s. 6–7.</p>
+  </div>
+</section>
+</div>
+
+<!-- HAGENE -->
+<section id="hagene">
+  <div class="wrap">
+    <div class="eyebrow">04 &nbsp;/&nbsp; Bak gjerdet</div>
+    <h2>Det som vokser mellom husene</h2>
+    <div class="pair">
+      <figure><img src="img/hage-tre-gjerde.jpg" alt="Et stort løvtre skygger for et lyst trehus bak et hvitt stakittgjerde" loading="lazy"></figure>
+      <figure><img src="img/hage-ovenfra.jpg" alt="Hvit gavl, åpen plen og høye grantrær i kvartalet sett ovenfra" loading="lazy"></figure>
+    </div>
+    <p class="plan-cap" style="margin-top:8px">Samme kvartal fra to høyder, oktober 2026.</p>
+    <div class="prose" style=";margin-top:28px">
+      <p>Fra gata kan ett tre skjule en hel fasade. Ovenfra er det plenen og grantrærne som faller i øynene. Planinitiativet sier at det grønne preget inne i kvartalet skal bevares og suppleres. Hvilke av de store trærne som får stå, er ikke avklart. Kommunen har pekt ut eika i Brandvoldgata 22 som et tre som må bevares.</p>
+      <h3>Hvorfor står et hus fra 1976 på listen?</h3>
+      <p>Området har lenge vært regulert til spesialområde bevaring. Hensikten var å verne bebyggelsen langs Torvgata og sikre et felt med lav bebyggelse midt i og vest i kvartalet, slik at Torvgata ikke ble bygd inne. Derfor er huset på gnr. 81, bnr. 32 registrert som kulturminne, selv om det ble bygd så sent som i 1976.</p>
+      <p>Kommunen skriver at den forutsetter at forslagsstilleren kjente til bevaringshensynene da eiendommene ble kjøpt.</p>
+    </div>
+    <p class="source">Kilder: Planinitiativ s. 4–5. Referat fra oppstartsmøtet, PLAN-24/02038-7, s. 6–8 og anbefalingskartet.</p>
+  </div>
+</section>
+
+<!-- VEIEN VIDERE -->
+<div style="background:#efe9d8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="videre">
+  <div class="wrap">
+    <div class="eyebrow">05 &nbsp;/&nbsp; Veien videre</div>
+    <h2>Hva kommunen har bedt om, og hva som gjenstår</h2>
+    <div class="prose" style="">
+      <p>På oppstartsmøtet var kommunen åpen for å utrede utvikling også i en mindre del av hensynssonen for kulturmiljø langs Brandvoldgata. Forutsetningen er at kulturmiljøet langs Torvgata ikke tar skade av fjernvirkninger, innbygging eller dårlig tilpasning. Kommunen har bedt om en volum- og funksjonsanalyse som viser alternativer:</p>
+      <ul class="asks">
+        <li>nedtrapping av ny bebyggelse i Brandvoldgata til 3 etasjer</li>
+        <li>bevaring av byggene i Brandvoldgata 3, 5 A, 5 B, 5 C og 7</li>
+        <li>ulike løsninger for næringsarealer langs Voldgata og Adolph Tidemands gate</li>
+        <li>full oppfyllelse av kravet til uteareal på bakkeplan innenfor kvartalet</li>
+        <li>avveininger mellom vern, utnyttelse og uteoppholdsareal</li>
+      </ul>
+      <p>Planforslaget skal også ha sol- og skyggediagram, digital 3D-modell, kulturmiljørapport med kulturhistorisk stedsanalyse og støyutredning. Jeg har ikke funnet dem i sakspapirene så langt.</p>
+    </div>
+
+    <ol class="tl" style="max-width:680px">
+      <li><b>2. juli 2026</b>Planinitiativ og stedsanalyse fra Sweco.</li>
+      <li><b>9. oktober 2026</b>Varsel om oppstart av planarbeidet. Åpent informasjonsmøte på Teams 20. oktober.</li>
+      <li><b>8. november 2026</b>Frist for innspill til oppstart.</li>
+      <li class="next"><b>Neste</b>Planforslaget sendes til kommunen og legges ut til offentlig ettersyn. Da kan alle uttale seg. Høringstiden er minst seks uker. Jeg har ikke funnet en dato.</li>
+    </ol>
+
+    <div class="prose links" style="margin-left:0;margin-top:10px">
+      <p>Kommunens side for saken er det beste stedet å følge med. Saksnummeret er PLAN-24/02038.</p>
+      <a href="https://www.lillestrom.kommune.no/planer-og-samfunnsutvikling/si-din-mening/varsel-om-oppstart-av-planarbeid/2026/har-du-innspill-til-planarbeidet-for-kvartal-6-i-lillestrom/">Lillestrøm kommune: saksdokumenter for Kvartal 6 ↗</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- KILDER -->
+<section id="kilder">
+  <div class="wrap">
+    <div class="eyebrow">Kilder</div>
+    <h2>Les selv</h2>
+    <div class="prose" style="">
+      <ul class="src">
+        <li>Planinitiativ for detaljregulering for Kvartal 6, Sweco Architects, 2. juli 2026.</li>
+        <li>Stedsanalyse, notat om kommuneplanens arealdel og byutviklingsstrategi, 2. juli 2026, s. 6–7 (historiske kart og utdrag av Kulturminnevernplan for Skedsmo, 2010).</li>
+        <li>Referat fra oppstartsmøte, PLAN-24/02038-7, s. 6–8, 10–12 og 14.</li>
+        <li>Varsel om oppstart av planarbeid, 9. oktober 2026.</li>
+        <li>Lokalhistoriewiki (Norsk lokalhistorisk institutt): <a href="https://lokalhistoriewiki.no/wiki/Gate-_og_veinavn_i_Lillestr%C3%B8m">Gate- og veinavn i Lillestrøm</a>, <a href="https://lokalhistoriewiki.no/wiki/Brandvalsaga_(Lillestr%C3%B8m)">Brandvalsaga</a>.</li>
+        <li><a href="https://snl.no/Lillestr%C3%B8m_-_by">Store norske leksikon: Lillestrøm (by)</a>.</li>
+      </ul>
+      <div class="note">Dette er en privat side. Jeg bor i nærheten og har selv sendt innspill til planarbeidet, så jeg er ikke nøytral i saken. Jeg har forsøkt å skille tydelig mellom det sakspapirene sier og det som fortsatt er åpent. Oppdager du en feil, setter jeg pris på å høre om den. Fotografiene er mine, tatt 1. oktober 2026.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Einar Storeng · Sist oppdatert 20. desember 2026</span>
+    <a href="#top" onclick="window.scrollTo(0,0);return false">Til toppen ↑</a>
+  </div>
+</footer>
+</body>
+</html>

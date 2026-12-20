@@ -12,6 +12,7 @@ direkte fra kildene, som alle tillater det (CORS), og mellomlagrer svarene i `se
 index.html        forside: været nå, neste tog hver vei, kort til fotosiden
 vaer/index.html   værsiden
 tog/index.html    togsiden
+kvartal6/index.html  Kvartal 6: privat side om reguleringsplanen i Lillestrøm (egen stil, bilder i kvartal6/img/)
 assets/style.css  felles stil – kopi av site_template/assets/style.css i storeng-photo
 assets/www.css    det som er nytt for denne siden (kort, vær, tog)
 assets/data.js    henting: MET Norway / yr (vær) og Entur (tog)
