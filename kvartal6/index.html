@@ -518,5 +518,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <a href="#top" onclick="window.scrollTo(0,0);return false">Til toppen ↑</a>
   </div>
 </footer>
+<script>
+// Diskret besøksteller: GoatCounter (storeng-www) via Workeren, så reklameblokkere ikke stopper den. Ingen informasjonskapsler.
+(()=>{const W='https://storeng-tog.einar-storeng.workers.dev';
+  const q=new URLSearchParams({side:location.pathname,fra:document.referrer.startsWith(location.origin)?'':document.referrer,
+    skjerm:[screen.width,screen.height,devicePixelRatio||1].join(',')});
+  fetch(W+'/besok?'+q,{keepalive:true}).catch(()=>{});})();
+</script>
 </body>
 </html>
