@@ -114,6 +114,14 @@ figcaption{font:14px/1.5 var(--sans);color:var(--muted);padding:10px 0 0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pair img,.wide img{border-radius:3px}
 
+/* innspill */
+.voices{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:30px}
+.voice{background:#fffdf6;border:1px solid var(--line);border-radius:4px;padding:20px 22px}
+.voice h3{font-size:22px;margin:0 0 2px}
+.voice .meta{margin:0 0 12px}
+.voice ul{margin:0;padding-left:18px;font:15.5px/1.55 var(--sans)}
+.voice li{margin-bottom:7px}
+.voice.wide{grid-column:1/3}
 /* kommunen */
 .asks{padding:0;list-style:none;margin:1.2em 0}
 .asks li{padding:12px 0 12px 34px;position:relative;border-top:1px solid var(--line);font-size:18px}
@@ -141,6 +149,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .cards{grid-template-columns:1fr}
   .plan{display:flex;flex-direction:column}
   .pair{grid-template-columns:1fr}
+  .voices{grid-template-columns:1fr}
+  .voice.wide{grid-column:auto}
   body{font-size:18px}
   .bar nav{gap:12px;font-size:14px}
   .hero{min-height:60vh}
@@ -158,6 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#gatene">Gatene</a>
       <a href="#husene">Husene</a>
       <a href="#hagene">Hagene</a>
+      <a href="#innspill">Innspill</a>
       <a href="#videre">Veien videre</a>
       <a href="#kilder">Kilder</a>
     </nav>
@@ -188,8 +199,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <ul class="facts" aria-label="Hovedtall fra planinitiativet">
       <li><b>ca. 130</b><span>nye boliger i planinitiativet</span></li>
       <li><b>3–7</b><span>etasjer i ny bebyggelse</span></li>
-      <li><b>4</b><span>hus mot Torvgata bevares, 3 av dem er verneklasse 2</span></li>
-      <li><b>8. nov.</b><span>2026: fristen for innspill til oppstart gikk ut</span></li>
+      <li><b>3–4</b><span>hus mot Torvgata bevares. Tre er verneklasse 2, og planen er uklar om det fjerde</span></li>
+      <li><b>8. nov.</b><span>2026: fristen for innspill til oppstart. Flere kom senere</span></li>
     </ul>
     <p class="source">Kilder: Planinitiativ 2. juli 2026, Stedsanalyse 2. juli 2026, Varsel om oppstart 9. oktober 2026.</p>
   </div>
@@ -207,13 +218,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2>Hva planinitiativet foreslår</h2>
     <div class="prose" style="">
       <p>Planområdet er på rundt 20 dekar og består av 19 eiendommer, ifølge Sweco. I dag står det et fire etasjers kontor- og boligbygg mot Adolph Tidemands gate. Resten av kvartalet er frittliggende småhus og uthus.</p>
-      <p>Forslaget er et delvis åpent kvartal med ny blokkbebyggelse som skjerm mot gatene og et sammenhengende, bilfritt gårdsrom på innsiden. Mot Torvgata bevares fire småhus, og tre av dem er vurdert som verneverdige. Langs Brandvoldgata og Voldgata skal all eksisterende bebyggelse fjernes. Boligbyggene får høyder fra 3 til 6 etasjer pluss loft, og de høyeste har saltak. På hjørnet Voldgata/Adolph Tidemands gate planlegges et nytt næringsbygg på 7 etasjer. Parkeringen legges under bakken.</p>
+      <p>Forslaget er et delvis åpent kvartal med ny blokkbebyggelse som skjerm mot gatene og et sammenhengende, bilfritt gårdsrom på innsiden. Mot Torvgata bevares tre eller fire småhus. Planinitiativet nevner begge tallene, og tre av husene er vurdert som verneverdige (verneklasse 2). Langs Brandvoldgata og Voldgata skal all eksisterende bebyggelse fjernes. Boligbyggene får høyder fra 3 til 6 etasjer pluss loft, og de høyeste har saltak. På hjørnet Voldgata/Adolph Tidemands gate planlegges et nytt næringsbygg på 7 etasjer. Parkeringen legges under bakken.</p>
     </div>
 
     <div class="plan" role="group" aria-label="Skjematisk oversikt over kvartalet">
-      <div class="cell keep n"><b>Torvgata</b>4 frittliggende småhus bevares. Tre av dem har verneklasse 2.</div>
+      <div class="cell keep n"><b>Torvgata</b>3–4 frittliggende småhus bevares. Tre har verneklasse 2. Det er uklart om Torvgata 22 (klasse 4) bevares.</div>
       <div class="cell build w"><b>Brandvoldgata</b>Ny blokkbebyggelse, 3–5 etasjer. Eksisterende hus fjernes i forslaget, blant dem tre med verneklasse 4.</div>
-      <div class="cell court c"><b>Gårdsrom</b>Bilfritt og grønt. Parkering under bakken. Kommunen har pekt ut eika i Brandvoldgata 22 som landemerke.</div>
+      <div class="cell court c"><b>Gårdsrom</b>Bilfritt og grønt. Parkering under bakken. Kommunen har pekt ut en stor eik som landemerke.</div>
       <div class="cell keep e"><b>Adolph Tidemands gate</b>Eksisterende 4-etasjers bygg med næring og bolig bevares i nåværende form.</div>
       <div class="cell build s"><b>Voldgata</b>Ny blokkbebyggelse med næring i første etasje. 3–6 etasjer pluss loft.</div>
       <div class="cell build se"><b>Hjørnet</b>Nytt næringsbygg, 7 etasjer.</div>
@@ -223,7 +234,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="prose" style=";margin-top:30px">
       <div class="note warn"><strong>Dette er et forslag, ikke et vedtak.</strong> Planinitiativet beskriver hva forslagsstilleren ønsker. Kommunen har ikke tatt stilling til planen, og høydene kan endres underveis.</div>
     </div>
-    <p class="source">Kilder: Planinitiativ s. 1–4. Stedsanalyse (høyder og næringsbygg). Referat fra oppstartsmøtet, PLAN-24/02038-7 (eika).</p>
+    <p class="source">Kilder: Planinitiativ s. 1–4. Stedsanalyse (høyder og næringsbygg). Referat fra oppstartsmøtet, PLAN-24/02038-7 (eika). Akershus fylkeskommunes uttalelse (Torvgata 22).</p>
   </div>
 </section>
 
@@ -277,11 +288,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </details>
     <details>
       <summary><span>Torvgata 22</span><span class="tag vk4">Klasse 4</span></summary>
-      <p>Bolighus fra sent 1800-tall. Registeret beskriver det som sterkt ombygd. Klasse 4 gjelder bygg som er endret, men som er en del av et verdifullt miljø.</p>
+      <p>Bolighus fra sent 1800-tall. Registeret beskriver det som sterkt ombygd. Klasse 4 gjelder bygg som er endret, men som er en del av et verdifullt miljø. Huset er merket som bevaringsverdig i gjeldende reguleringsplan, men ifølge fylkeskommunen er det uklart i planinitiativet om det bevares. Fortidsminneforeningen mener at det fortsatt må reguleres til bevaring.</p>
     </details>
     <details>
       <summary><span>Brandvoldgata 3</span><span class="tag vk4">Klasse 4</span></summary>
-      <p>Bolighus. Registeret oppgir ikke byggeår. Planinitiativet foreslår ny blokkbebyggelse langs Brandvoldgata. Kommunen har bedt om at et alternativ med bevaring av Brandvoldgata 3, 5 A, 5 B, 5 C og 7 blir utredet.</p>
+      <p>Bolighus. Registeret oppgir ikke byggeår. Huset ligger i spesialområde bevaring i gjeldende plan, men er ikke merket som bygg som skal bevares. Planinitiativet foreslår ny blokkbebyggelse langs Brandvoldgata. Kommunen har bedt om at et alternativ med bevaring av Brandvoldgata 3, 5 A, 5 B, 5 C og 7 blir utredet.</p>
     </details>
     <details>
       <summary><span>Brandvoldgata 5 a</span><span class="tag vk4">Klasse 4</span></summary>
@@ -311,7 +322,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
     <p class="plan-cap" style="margin-top:8px">Samme kvartal fra to høyder, oktober 2026.</p>
     <div class="prose" style=";margin-top:28px">
-      <p>Fra gata kan ett tre skjule en hel fasade. Ovenfra er det plenen og grantrærne som faller i øynene. Planinitiativet sier at det grønne preget inne i kvartalet skal bevares og suppleres. Hvilke av de store trærne som får stå, er ikke avklart. Kommunen har pekt ut eika i Brandvoldgata 22 som et tre som må bevares.</p>
+      <p>Fra gata kan ett tre skjule en hel fasade. Ovenfra er det plenen og grantrærne som faller i øynene. Planinitiativet sier at det grønne preget inne i kvartalet skal bevares og suppleres. Hvilke av de store trærne som får stå, er ikke avklart. Kommunen har pekt ut en stor eik som landemerke og sagt at den må bevares. Flere innspill ber om at rotsonen sikres.</p>
       <h3>Hvorfor står et hus fra 1976 på listen?</h3>
       <p>Området har lenge vært regulert til spesialområde bevaring. Hensikten var å verne bebyggelsen langs Torvgata og sikre et felt med lav bebyggelse midt i og vest i kvartalet, slik at Torvgata ikke ble bygd inne. Derfor er huset på gnr. 81, bnr. 32 registrert som kulturminne, selv om det ble bygd så sent som i 1976.</p>
       <p>Kommunen skriver at den forutsetter at forslagsstilleren kjente til bevaringshensynene da eiendommene ble kjøpt.</p>
@@ -320,11 +331,109 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- INNSPILL -->
+<section id="innspill" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">05 &nbsp;/&nbsp; Innspill til oppstart</div>
+    <h2>Hva andre har sagt</h2>
+    <div class="prose">
+      <p>Kommunens postliste viser et tjuetalls innspill til varselet om oppstart, fra offentlige etater, organisasjoner, sameier, selskaper og privatpersoner. Her er sammendrag av dem fra etater, organisasjoner, sameier og selskaper. Privatpersonenes innspill er ikke gjengitt, men du finner dem i postlista.</p>
+      <p>Så langt jeg kan se, er innspillene ikke besvart enkeltvis. De skal vurderes og kommenteres av forslagsstilleren og følge planforslaget når det kommer. Sammendragene er mine, og de gir bare hovedpunktene. Les originalene for detaljene.</p>
+    </div>
+    <div class="voices">
+      <div class="voice wide">
+        <h3>Akershus fylkeskommune</h3>
+        <p class="meta">Regional kulturminnemyndighet og eier av fylkesveien · datert 13. november</p>
+        <ul>
+          <li>Kvartalet er et av de siste sentrumskvartalene i Lillestrøm med godt bevart trehusbebyggelse, med uthus og hager. Fylkeskommunen støtter vurderingen om at det har egenart og tidsdybde.</li>
+          <li>Den forutsetter at alle bevaringsregulerte eiendommer og hensynssonen for kulturmiljø videreføres, og anbefaler sterkt en helhetlig vurdering av kulturmiljøet. Det gjelder også uthus, hager og vegetasjon, og småhusene langs Brandvoldgata og Voldgata.</li>
+          <li>Ny bebyggelse må tilpasses høyder, utforming og materialer, og forholde seg til kommuneplanens høydenorm på 3–6 etasjer med nedtrapping til 3–4 mot småhus.</li>
+          <li>Hvis kulturminneverdiene ikke er tilstrekkelig ivaretatt i planforslaget ved offentlig ettersyn, vil fylkeskommunen vurdere å legge saken fram for politisk behandling med forslag om innsigelse.</li>
+          <li>Adolph Tidemands gate (fylkesvei 1531) er en viktig kollektivtrasé og del av Romerikslinja. Fylkeskommunen krever trafikkanalyse som viser at bussenes framkommelighet ikke svekkes, og avviser adkomst fra Adolph Tidemands gate. Dører og balkonger kan ikke slå eller krage ut over fortau og veigrunn.</li>
+        </ul>
+      </div>
+      <div class="voice">
+        <h3>Fortidsminneforeningen, Romerike lokallag</h3>
+        <p class="meta">Journalført 12. november</p>
+        <ul>
+          <li>Positive til fortetting, men på stedets premisser. Mener stedsanalysen er for enkel og ber om en grundigere kulturmiljøvurdering.</li>
+          <li>Torvgata 22 må fortsatt være regulert til bevaring. Uthusene bør undersøkes for bevaring og ny bruk.</li>
+          <li>Ny bebyggelse nærmest Torvgata og Brandvoldgata bør begrenses til tre etasjer, med loft og saltak, og ha malte trefasader.</li>
+          <li>Store trær, særlig eika, må bevares, og rotsonen må sikres i bestemmelsene under anleggsarbeid.</li>
+        </ul>
+      </div>
+      <div class="voice">
+        <h3>Statsforvalteren</h3>
+        <p class="meta">Statsforvalteren i Østfold, Buskerud, Oslo og Akershus · datert 4. november</p>
+        <ul>
+          <li>Positivt at tre verneverdige hus ivaretas. Minner om at rehabilitering og gjenbruk skal vurderes mot riving, og ber om klimagassregnskap.</li>
+          <li>Ber om streng parkeringsnorm og god sykkelparkering. Støy fra Adolph Tidemands gate må avklares tidlig, og flest mulig boliger bør ha en stille side.</li>
+          <li>Ber om at lek og uteopphold for barn og unge sikres, og at flom, marin leire og overvann utredes.</li>
+        </ul>
+      </div>
+      <div class="voice">
+        <h3>Aveny Vest eierseksjonssameie</h3>
+        <p class="meta">Styrets innspill (13. november) og et innspill fra noen av seksjonseierne (9. november)</p>
+        <ul>
+          <li>Ber om at de verneverdige husene i Torvgata og eika ivaretas. Eikas rotsone må kartlegges før parkeringskjeller og uteareal planlegges.</li>
+          <li>Ber om sol- og skyggestudier og illustrasjoner fra gateplan før høydene fastsettes. Seksjonseierne foreslår maks tre etasjer nær hjørnet Brandvoldgata/Torvgata, og at volum flyttes mot Voldgata.</li>
+          <li>Garasjeinnkjøring bør ikke ligge mot Brandvoldgata eller Torvgata. Brandvoldgata bør bli gang- og sykkelgate.</li>
+          <li>Krav til anleggsperioden: trygg adkomst, støv og renhold, tydelig ansvar og informasjon. Sameiet viser til erfaringer fra et annet byggeprosjekt i nærheten.</li>
+        </ul>
+      </div>
+      <div class="voice">
+        <h3>Sameiet Kvartal 10</h3>
+        <p class="meta">Journalført 2. november</p>
+        <ul>
+          <li>Tømming av avfallssuget i Torvgata gir i dag mye støy og eksos, i opptil en time. Sameiet motsetter seg økt bruk uten tiltak og ber om en samlet vurdering for flere kvartaler.</li>
+          <li>Ber om sol- og skyggestudier som sammenligner dagens situasjon med utbygging, og om at ny bebyggelse tilpasses småhusmiljøet langs Torvgata.</li>
+          <li>Ber om at adkomst, garasje og utrykningskjøretøy ivaretas, også i anleggsperioden.</li>
+        </ul>
+      </div>
+      <div class="voice">
+        <h3>Romerike Avfallsforedling</h3>
+        <p class="meta">Journalført 6. november</p>
+        <ul>
+          <li>Ber om dokumentasjon på at renovasjonspunktet i Torvgata har kapasitet når flere kvartaler kobles til.</li>
+          <li>Peker på støy fra tømming og på at løsningen er sårbar, og ber om reserveløsning, avklart kostnadsfordeling og en renovasjonsteknisk plan.</li>
+        </ul>
+      </div>
+      <div class="voice">
+        <h3>Tilgjengelighetsgruppa</h3>
+        <p class="meta">Rådet for mennesker med nedsatt funksjonsevne · journalført 27. november</p>
+        <ul>
+          <li>Mener universell utforming må få langt tydeligere plass enn i dagens planmateriale.</li>
+          <li>Ber om sammenhengende ledelinjer, jevne dekker uten smågatestein i hovedganglinjer, hvilepunkter, offentlige toaletter og løsninger for vinterdrift.</li>
+        </ul>
+      </div>
+      <div class="voice">
+        <h3>Lillestrøm Delta AS</h3>
+        <p class="meta">Eier av kvartalet sør for planområdet · journalført 15. oktober</p>
+        <ul>
+          <li>Parkeringskjelleren deres strekker seg inn under Adolph Tidemands gate og er ikke omtalt i planmaterialet.</li>
+          <li>Varelevering og avfallsrom i Torvgata må ikke hindres av et eventuelt gatetun.</li>
+          <li>Støtter flere studentboliger i sentrum.</li>
+        </ul>
+      </div>
+      <div class="voice wide">
+        <h3>Tekniske etater</h3>
+        <p class="meta">Elvia, NVE, Nedre Romerike vann- og avløpsselskap, Nedre Romerike brann- og redningsvesen</p>
+        <ul>
+          <li><strong>Brannvesenet</strong> ber om hydranter, to uavhengige adkomster og en utomhusplan for innsats. De vurderer kjørbar adkomst som godt ivaretatt og vil ha dialog om solcelleanlegg.</li>
+          <li><strong>Elvia</strong> ber om hensyn til eksisterende nettanlegg, byggeforbudsbelter og adkomst til anleggene.</li>
+          <li><strong>NVE</strong> gir bare generell veiledning. <strong>NRVA</strong> har ingen infrastruktur i området.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="source">Kilde: <a href="https://lillestrom.pj.360online.com/Journal/SearchSimple?searchstring=kvartal%206">Lillestrøm kommunes offentlige journal</a>, sak 24/26352 (L077), innspill journalført til og med 4. desember 2026. Innspill fra privatpersoner er ikke gjengitt.</p>
+  </div>
+</section>
+
 <!-- VEIEN VIDERE -->
 <div style="background:#efe9d8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
 <section id="videre">
   <div class="wrap">
-    <div class="eyebrow">05 &nbsp;/&nbsp; Veien videre</div>
+    <div class="eyebrow">06 &nbsp;/&nbsp; Veien videre</div>
     <h2>Hva kommunen har bedt om, og hva som gjenstår</h2>
     <div class="prose" style="">
       <p>På oppstartsmøtet var kommunen åpen for å utrede utvikling også i en mindre del av hensynssonen for kulturmiljø langs Brandvoldgata. Forutsetningen er at kulturmiljøet langs Torvgata ikke tar skade av fjernvirkninger, innbygging eller dårlig tilpasning. Kommunen har bedt om en volum- og funksjonsanalyse som viser alternativer:</p>
@@ -335,13 +444,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>full oppfyllelse av kravet til uteareal på bakkeplan innenfor kvartalet</li>
         <li>avveininger mellom vern, utnyttelse og uteoppholdsareal</li>
       </ul>
-      <p>Planforslaget skal også ha sol- og skyggediagram, digital 3D-modell, kulturmiljørapport med kulturhistorisk stedsanalyse og støyutredning. Jeg har ikke funnet dem i sakspapirene så langt.</p>
+      <p>Planforslaget skal også ha sol- og skyggediagram, digital 3D-modell, kulturmiljørapport med kulturhistorisk stedsanalyse og støyutredning. Jeg har ikke funnet dem i sakspapirene så langt. Flere innspill ber om sol- og skyggestudier og illustrasjoner fra gateplan før høydene fastsettes.</p>
     </div>
 
     <ol class="tl" style="max-width:680px">
       <li><b>2. juli 2026</b>Planinitiativ og stedsanalyse fra Sweco.</li>
       <li><b>9. oktober 2026</b>Varsel om oppstart av planarbeidet. Åpent informasjonsmøte på Teams 20. oktober.</li>
-      <li><b>8. november 2026</b>Frist for innspill til oppstart.</li>
+      <li><b>8. november 2026</b>Frist for innspill til oppstart. Akershus fylkeskommune fikk utsatt til 13. november, og noen innspill kom først i november og begynnelsen av desember.</li>
       <li class="next"><b>Neste</b>Planforslaget sendes til kommunen og legges ut til offentlig ettersyn. Da kan alle uttale seg. Høringstiden er minst seks uker. Jeg har ikke funnet en dato.</li>
     </ol>
 
@@ -364,6 +473,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Stedsanalyse, notat om kommuneplanens arealdel og byutviklingsstrategi, 2. juli 2026, s. 6–7 (historiske kart og utdrag av Kulturminnevernplan for Skedsmo, 2010).</li>
         <li>Referat fra oppstartsmøte, PLAN-24/02038-7, s. 6–8, 10–12 og 14.</li>
         <li>Varsel om oppstart av planarbeid, 9. oktober 2026.</li>
+        <li><a href="https://lillestrom.pj.360online.com/Journal/SearchSimple?searchstring=kvartal%206">Offentlig journal, Lillestrøm kommune</a>: innspill til oppstart, sak 24/26352.</li>
         <li>Lokalhistoriewiki (Norsk lokalhistorisk institutt): <a href="https://lokalhistoriewiki.no/wiki/Gate-_og_veinavn_i_Lillestr%C3%B8m">Gate- og veinavn i Lillestrøm</a>, <a href="https://lokalhistoriewiki.no/wiki/Brandvalsaga_(Lillestr%C3%B8m)">Brandvalsaga</a>.</li>
         <li><a href="https://snl.no/Lillestr%C3%B8m_-_by">Store norske leksikon: Lillestrøm (by)</a>.</li>
       </ul>
