@@ -320,7 +320,7 @@ main {
 /* ---------- Mobile ---------- */
 @media (max-width: 540px) {
   .site-header { padding-bottom: 12px; }
-  .site-nav { gap: 16px; }
+  .site-nav { gap: 16px; flex-wrap: wrap; }
   .site-nav a { font-size: 12px; }
   .grid { grid-template-columns: 1fr; }
 }
