@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://www.storeng.eu/kvartal6/">
 <link rel="canonical" href="https://www.storeng.eu/kvartal6/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"Kvartal 6 Lillestrøm · Reguleringsplan, trehus og hager","url":"https://www.storeng.eu/kvartal6/","inLanguage":"nb","description":"Reguleringsplanen for Kvartal 6 i Lillestrøm sentrum, med kilder fra sakspapirene.","dateModified":"2026-12-26","author":{"@type":"Person","name":"Einar Storeng","url":"https://www.storeng.eu/"},"about":{"@type":"Place","name":"Kvartal 6, Lillestrøm sentrum"},"hasPart":{"@type":"WebPage","name":"Saksgangen i Kvartal 6","url":"https://www.storeng.eu/kvartal6/saksgang/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"Kvartal 6 Lillestrøm · Reguleringsplan, trehus og hager","url":"https://www.storeng.eu/kvartal6/","inLanguage":"nb","description":"Reguleringsplanen for Kvartal 6 i Lillestrøm sentrum, med kilder fra sakspapirene.","dateModified":"2026-12-26","author":{"@type":"Person","name":"Einar Storeng","url":"https://www.storeng.eu/"},"about":{"@type":"Place","name":"Kvartal 6, Lillestrøm sentrum"},"hasPart":[{"@type":"WebPage","name":"Saksgangen i Kvartal 6","url":"https://www.storeng.eu/kvartal6/saksgang/"},{"@type":"WebPage","name":"Hvem bodde i Kvartal 6?","url":"https://www.storeng.eu/kvartal6/historie/"}]}
 </script>
 <style>
 :root{
@@ -58,7 +58,7 @@ section{padding:clamp(48px,7vw,96px) 0}
 .bar nav a:hover{color:var(--brick);text-decoration:underline}
 
 /* hero */
-.hero{position:relative;isolation:isolate;color:#fff;background:var(--dark);min-height:72vh;display:flex;align-items:flex-end}
+.hero{position:relative;isolation:isolate;color:#fff;background:var(--dark);min-height:60vh;display:flex;align-items:flex-end}
 .hero>img{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-2}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(8deg,rgba(14,32,24,.93) 8%,rgba(14,32,24,.25) 62%,transparent)}
 .hero .wrap{padding:12vw 0 5vw}
@@ -166,6 +166,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .hero{min-height:60vh}
 }
 @media print{.bar{position:static}.hero{min-height:0;color:#000;background:none}.hero:before,.hero>img{display:none}}
+
+/* tre bolker: hovedmeny */
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{padding:10px 0}
+.tabs{display:flex;gap:6px;flex-wrap:nowrap}
+.bar nav.tabs a{font:600 15px/1 var(--sans);padding:9px 15px;border-radius:99px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fffdf6}
+.bar nav.tabs a:hover{color:var(--brick);border-color:var(--brick);text-decoration:none}
+.bar nav.tabs a[aria-current="page"]{background:var(--dark);color:var(--dark-ink);border-color:var(--dark)}
+.bar .sub{border-top:1px solid var(--line);background:rgba(255,253,246,.6)}
+.bar .sub .wrap{display:block;padding:0}
+.bar .sub nav{display:flex;gap:20px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:9px 0;font-size:14.5px;scrollbar-width:none}
+.bar .sub nav::-webkit-scrollbar{display:none}
+@media (max-width:820px){
+  .bar .wrap{gap:8px}
+  .bar .brand{font-size:18px}
+  .bar nav.tabs a{padding:8px 11px;font-size:14px}
+}
+@media (max-width:430px){.bar .brand{display:none}.bar .wrap{justify-content:center}}
+/* innganger i toppen */
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;max-width:900px}
+.entry{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:16px 18px;backdrop-filter:blur(3px)}
+.entry:hover{background:rgba(255,255,255,.22);color:#fff;border-color:var(--amber)}
+.entry small{display:block;font:700 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.entry b{display:block;font:400 24px/1.15 var(--serif);letter-spacing:-.01em}
+.entry span{display:block;font:14px/1.45 var(--sans);color:#e8efe6;margin-top:6px}
+@media (max-width:820px){.entries{grid-template-columns:1fr;gap:8px;margin-top:22px}.entry{padding:12px 14px}.entry b{font-size:21px}.entry span{display:none}}
+.btn{display:inline-block;font:600 16px var(--sans);text-decoration:none;background:var(--dark);color:var(--dark-ink);padding:12px 20px;border-radius:99px}
+.btn:hover{background:var(--brick);color:#fff}
 </style>
 </head>
 <body>
@@ -173,20 +201,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="/">Einar Storeng</a>
-    <nav aria-label="På denne siden">
-      <a href="#planen">Planen</a>
-      <a href="#gatene">Gatene</a>
-      <a href="#1910">1910</a>
-      <a href="#husene">Husene</a>
-      <a href="#hagene">Hagene</a>
-      <a href="#innspill">Innspill</a>
-      <a href="#videre">Veien videre</a>
-      <a href="/kvartal6/saksgang/">Saksgang</a>
-      <a href="#tanker">Mine tanker</a>
-      <a href="#skisser">Skisser</a>
-      <a href="#kilder">Kilder</a>
-    </nav>
+    <nav class="tabs" aria-label="Kvartal 6: tre deler"><a href="/kvartal6/" aria-current="page">Saken</a><a href="/kvartal6/saksgang/">Saksgangen</a><a href="/kvartal6/historie/">Historien</a></nav>
   </div>
+  <div class="sub"><div class="wrap">
+    <nav aria-label="På denne siden">
+        <a href="#planen">Planen</a>
+        <a href="#hagene">Hagene</a>
+        <a href="#innspill">Innspill</a>
+        <a href="#videre">Veien videre</a>
+        <a href="#tanker">Mine tanker</a>
+        <a href="#skisser">Skisser</a>
+        <a href="#kilder">Kilder</a>
+    </nav>
+  </div></div>
 </header>
 
 <main>
@@ -196,6 +223,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="eyebrow">Lillestrøm &nbsp;/&nbsp; Lokalhistorie og plansak</div>
     <h1>Kvartal 6</h1>
     <p class="lead">Gamle trehus, hager og store trær midt i Lillestrøm sentrum. Nå er det foreslått ca. 130 nye boliger i 3–7 etasjer.</p>
+    <div class="entries">
+      <a class="entry" href="#planen"><small>Saken</small><b>Hva er foreslått?</b><span>Ca. 130 boliger i 3–7 etasjer. Hva som bevares, og hva som fjernes.</span></a>
+      <a class="entry" href="/kvartal6/saksgang/"><small>Saksgangen</small><b>Hvor står saken?</b><span>Innspillene er inne. Planforslaget mangler.</span></a>
+      <a class="entry" href="/kvartal6/historie/"><small>Historien</small><b>Hvem bodde her?</b><span>Trehus fra 1860-årene og folkene som bodde der i 1910.</span></a>
+    </div>
   </div>
 </div>
 
@@ -254,104 +286,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<!-- GATENE -->
-<section id="gatene" style="border-top:1px solid var(--line)">
+<!-- HISTORIEN (teaser) -->
+<section id="historien" style="border-top:1px solid var(--line)">
+  <span id="gatene"></span><span id="1910"></span><span id="husene"></span>
   <div class="wrap">
-    <div class="eyebrow">02 &nbsp;/&nbsp; Gatehistorie</div>
-    <h2>Torv, tømmer og flom</h2>
-    <div class="prose" style="">
-      <p>Da Hovedbanen åpnet i 1854, lå stasjonen ved Lille Strøm gård i Rælingen. I 1862 ble den flyttet over Nitelva til Måsan på østsiden, og navnet Lillestrøm fulgte med. Her lå torvmyr og noen husmannsplasser. Sletta ble ofte satt under vann om våren, men elva ga tømmer til dampsagene som gjorde stedet til en by.</p>
+    <div class="eyebrow">Historien</div>
+    <h2>Hvem bodde her?</h2>
+    <div class="prose">
+      <p>Noen av trehusene i Torvgata er av kulturminnevernplanen datert til omkring 1860. Folketellingen fra 1910 oppfører blant andre en boktrykker, en snekkermester, en skomakermester og en kjøtthandler på eiendommer med samme bruksnummer som i dag. Sju hus har verneklasse i kulturminnevernplanen fra 2010.</p>
+      <p><a class="btn" href="/kvartal6/historie/">Les om gatene, husene og folkene →</a></p>
     </div>
-    <div class="cards">
-      <div>
-        <h3>Torvgata</h3>
-        <p>Gata het først Nordre gate, og navnet Torvgata kom senere. Det henger trolig sammen med torvdriften på Måsan, hvor det gikk tralleskinner til jernbanestasjonen.</p>
-      </div>
-      <div>
-        <h3>Brandvoldgata</h3>
-        <p>Gata fikk navn i 1888. Navnet minner om Brandvalsaga, Lillestrøms første dampdrevne sagbruk. Det var ferdig senhøstes 1859 og kom i drift 1. januar 1860.</p>
-      </div>
-      <div>
-        <h3>Voldgata</h3>
-        <p>Voldgata var blant de fire første gatene som ble stukket ut i Lillestrøm, i 1879, sammen med Jernbanegata, Nesgata og Strandgata. Navnet peker mot en voll, og Måsan var utsatt for flom fra elvene.</p>
-      </div>
-    </div>
-    <p class="source">Kilder: Lokalhistoriewiki (Gate- og veinavn i Lillestrøm, Offisielle gate- og veinavn i Lillestrøm, Brandvalsaga, Lillestrøm Torvstrøfabrik, Flisbyen). Store norske leksikon, «Lillestrøm – by». Stedsanalysen s. 6 for 1854.</p>
   </div>
 </section>
-
-<!-- 1910 -->
-<section id="1910" style="border-top:1px solid var(--line)">
-  <div class="wrap">
-    <div class="eyebrow">03 &nbsp;/&nbsp; Folketellingen 1910</div>
-    <h2>Hvem bodde her i 1910?</h2>
-    <div class="prose" style="">
-      <p>Folketellingen fra 1910 oppfører, på eiendommer som i dag har samme bruksnummer, blant andre en boktrykker, en snekkermester, en skomakermester og en kjøtthandler med pølsemakeri. Det var håndverkere og næringsdrivende som bodde og arbeidet i husene, ofte under samme tak som flere leieboere.</p>
-      <ul class="src">
-        <li><b>Brandvoldgata 5</b> (<a href="https://www.digitalarkivet.no/census/rural-residence/bf01036383001033">oppføring</a>): boktrykker Magnus Arnesen, født 1864 i Kristiania, med familie og en tjenestepike. Ifølge <a href="https://snl.no/Akershus_-_avis">Store norske leksikon</a> overtok en boktrykker med dette navnet avisen Akershus i 1901. Det er sannsynligvis samme mann, men tellingen sier ikke det selv.</li>
-        <li><b>Torvgata 16</b> (<a href="https://www.digitalarkivet.no/census/rural-residence/bf01036383000267">oppføring</a>): snekkermester C. O. Johnsbraaten, født 1879 i Eidsvold, med familie. Huset rommet to husstander til.</li>
-        <li><b>Torvgata 18</b> (<a href="https://www.digitalarkivet.no/census/rural-residence/bf01036383000287">oppføring</a>): skomakermester Kristian Johannessen, født 1855 i Enebak. I huset bodde også en høvleriarbeider og en betjent i en kolonialforretning.</li>
-        <li><b>Voldgata 13</b> (<a href="https://www.digitalarkivet.no/census/rural-residence/bf01036383001241">oppføring</a>): Johan Olaisen Bakker, født 1856, drev kjøtthandel og pølsemakeri.</li>
-      </ul>
-      <p>Avisa Akershus, startet i 1886, hadde ifølge lokalhistorikeren Even Saugstad redaksjon, trykkeri og bolig i Brandvoldgata fra omkring 1893. Eieren kjøpte først hjørnet mot Voldgata og senere et mindre hus litt lenger opp i Brandvoldgata. I folketellingen for 1900 (<a href="https://www.digitalarkivet.no/census/rural-residence/bf01037036000777">oppføring</a>) bodde avisas redaktør og eierfamilien i Brandvoldsgaden 5, og i 1910 bodde avisas eier, boktrykker Magnus Arnesen, i nr. 5. Mye tyder på at huset var avisas hus, men jeg har ikke funnet en kilde som sier det direkte. Husnumre kan ha endret seg, og artikkelen oppgir ikke husnummer.</p>
-      <p>Bruksnumrene er de samme som i dag, mens gårdsnumrene er endret (29 og 30 den gang, 81 og 82 nå). Jeg tolker det som en ny nummerering, men har ikke funnet noe som bekrefter det, og husnumre og bygninger kan ha endret seg siden 1910. Planinitiativet foreslår at alle hus langs Brandvoldgata og Voldgata fjernes.</p>
-    </div>
-    <p class="source">Kilde: Digitalarkivet (Nasjonalarkivet), folketelling 1910 for 0232 Lillestrøm herred, tellingskrets 001. Opplysningene er frivillige transkriberinger av håndskrevne lister.</p>
-  </div>
-</section>
-
-<!-- HUSENE -->
-<div class="dark">
-<section id="husene">
-  <div class="wrap">
-    <div class="eyebrow">04 &nbsp;/&nbsp; Husregisteret</div>
-    <h2>Sju hus med verneklasse</h2>
-    <div class="prose" style="">
-      <p>Syv bygninger i planområdet har verneklasse i Skedsmo kommunes kulturminnevernplan fra 2010. Åpne en adresse for å lese hva registeret og planinitiativet sier om huset. Under hver adresse står gårds- og bruksnummer. Dateringene er anslag fra registeret, og husnumre kan ha endret seg siden.</p>
-    </div>
-
-    <details>
-      <summary><span>Torvgata 16<small class="gb">gnr 81 / bnr 28</small></span><span class="tag vk2">Klasse 2</span></summary>
-      <p>Bolighus, datert til «ca. 1860». Det er blant de to eldste husene i oversikten. Torvgata-rekken bevares i planinitiativet. Romerikes Blad skrev i 2007 at Torvgata 16, 18, 20B og 22 da var regulert til bevaring og stod i Sefrak-registeret (se <a href="#kilder">kilder</a>).</p>
-    </details>
-    <details>
-      <summary><span>Torvgata 18<small class="gb">gnr 81 / bnr 29</small></span><span class="tag vk2">Klasse 2</span></summary>
-      <p>Bolighus fra sent 1800-tall. Torvgata-rekken bevares i planinitiativet. Ifølge Romerikes Blad (2007) skal huset opprinnelig ha stått i Enebakk og blitt fraktet til Lillestrøm i 1896, der det trolig ble bygd på og fikk ny fasade i sveitserstil. Kommunens kultursektor sa da at bevaringsreguleringen trolig kom først i 1987, med sentrumsplanen. Jeg har ikke sjekket om reguleringen gjelder i dag.</p>
-    </details>
-    <details>
-      <summary><span>Torvgata 20 A<small class="gb">gnr 81 / bnr 2365</small></span><span class="tag vk2">Klasse 2</span></summary>
-      <p>Bolighus, datert til «ca. 1860». Bokstaven A står i den eldre husregistreringen, så den er verdt å ha med når du leter etter huset på gamle kart.</p>
-    </details>
-    <details>
-      <summary><span>Torvgata 22<small class="gb">gnr 81 / bnr 31</small></span><span class="tag vk4">Klasse 4</span></summary>
-      <p>Bolighus fra sent 1800-tall. Registeret beskriver det som sterkt ombygd. Klasse 4 gjelder bygg som er endret, men som er en del av et verdifullt miljø. Huset er merket som bevaringsverdig i gjeldende reguleringsplan, men ifølge fylkeskommunen er det uklart i planinitiativet om det bevares. Fortidsminneforeningen mener at det fortsatt må reguleres til bevaring.</p>
-    </details>
-    <details>
-      <summary><span>Brandvoldgata 3<small class="gb">gnr 81 / bnr 105</small></span><span class="tag vk4">Klasse 4</span></summary>
-      <p>Bolighus. Registeret oppgir ikke byggeår. Huset ligger i spesialområde bevaring i gjeldende plan, men er ikke merket som bygg som skal bevares. Planinitiativet foreslår ny blokkbebyggelse langs Brandvoldgata. Kommunen har bedt om at et alternativ med bevaring av Brandvoldgata 3, 5 A, 5 B, 5 C og 7 blir utredet.</p>
-    </details>
-    <details>
-      <summary><span>Brandvoldgata 5 a<small class="gb">gnr 81 / bnr 33</small></span><span class="tag vk4">Klasse 4</span></summary>
-      <p>Bolighus. Registeret oppgir ikke byggeår. Se omtalen av Brandvoldgata 3 om hva planen og kommunen sier om rekka.</p>
-    </details>
-    <details>
-      <summary><span>Brandvoldgata 7<small class="gb">gnr 81 / bnr 32</small></span><span class="tag vk4">Klasse 4</span></summary>
-      <p>Bolighus bygd i 1976, så det er det yngste på listen. Det står der fordi området lenge har vært regulert til spesialområde bevaring. Hensikten var å verne husene langs Torvgata og å sikre et felt med lav bebyggelse midt i og vest i kvartalet, slik at Torvgata ikke ble bygd inne. Registreringen viser at vernet var tenkt å gjelde sammenhengen, ikke bare de eldste husene. Se omtalen av Brandvoldgata 3 om hva planen og kommunen sier om rekka.</p>
-    </details>
-
-    <div class="prose" style=";margin-top:34px">
-      <div class="note" style="background:rgba(251,246,230,.08);border-color:var(--amber);color:var(--dark-ink)"><strong>Om verneklassene.</strong> Klasse 2 er kulturminner og kulturmiljøer med stor lokal eller regional betydning, som bør sikres gjennom regulering. Klasse 4 er kulturminner med lokal betydning som er endret, men som er en del av et verdifullt miljø. Klassene er vurderinger i kulturminnevernplanen. Hva en reguleringsplan sier om et hus, er et eget spørsmål.</div>
-    </div>
-    <div class="prose" style="margin-top:18px"><p style="color:var(--dark-ink)">Kommunen skriver i referatet at når kulturminnehensyn har vært regulert inn på en eiendom så lenge, forutsetter den at forslagsstilleren kjente til det og tok et informert valg da eiendommene ble kjøpt.</p></div>
-    <p class="meta">Kilder: Stedsanalyse s. 7 (utdrag av Kulturminnevernplan for Skedsmo, 2010). Referat fra oppstartsmøtet s. 6–7. Gårds- og bruksnummer er koblet til adresser i Kartverkets adresseregister.</p>
-  </div>
-</section>
-</div>
 
 <!-- HAGENE -->
 <section id="hagene">
   <div class="wrap">
-    <div class="eyebrow">05 &nbsp;/&nbsp; Bak gjerdet</div>
+    <div class="eyebrow">02 &nbsp;/&nbsp; Bak gjerdet</div>
     <h2>Det som vokser mellom husene</h2>
     <div class="pair">
       <figure><img src="img/hage-tre-gjerde.jpg" alt="Et stort løvtre skygger for et lyst trehus bak et hvitt stakittgjerde" loading="lazy"></figure>
@@ -368,7 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <!-- INNSPILL -->
 <section id="innspill" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <div class="eyebrow">06 &nbsp;/&nbsp; Innspill til oppstart</div>
+    <div class="eyebrow">03 &nbsp;/&nbsp; Innspill til oppstart</div>
     <h2>Hva andre har sagt</h2>
     <div class="prose">
       <p>Kommunens postliste viser et tjuetalls innspill til varselet om oppstart, fra offentlige etater, organisasjoner, sameier, selskaper og privatpersoner. Her er sammendrag av innspillene fra etater, organisasjoner, sameier og selskaper, pluss mitt eget og sameiets jeg sitter i styret i. Andre privatpersoners innspill er ikke gjengitt, men du finner dem i postlista.</p>
@@ -487,7 +438,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div style="background:#efe9d8;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
 <section id="videre">
   <div class="wrap">
-    <div class="eyebrow">07 &nbsp;/&nbsp; Veien videre</div>
+    <div class="eyebrow">04 &nbsp;/&nbsp; Veien videre</div>
     <h2>Hva kommunen har bedt om, og hva som gjenstår</h2>
     <div class="prose" style="">
       <p>På oppstartsmøtet var kommunen åpen for å utrede utvikling også i en mindre del av hensynssonen for kulturmiljø langs Brandvoldgata. Forutsetningen er at kulturmiljøet langs Torvgata ikke tar skade av fjernvirkninger, innbygging eller dårlig tilpasning. Kommunen har bedt om en volum- og funksjonsanalyse som viser alternativer:</p>
@@ -524,7 +475,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <!-- TANKER -->
 <section id="tanker" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <div class="eyebrow">08 &nbsp;/&nbsp; Fra meg</div>
+    <div class="eyebrow">05 &nbsp;/&nbsp; Fra meg</div>
     <h2>Mine tanker</h2>
     <div class="prose">
       <p>Resten av siden har jeg forsøkt å holde til det dokumentene sier. Her er det jeg som snakker.</p>
@@ -546,7 +497,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <!-- SKISSER -->
 <section id="skisser" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <div class="eyebrow">09 &nbsp;/&nbsp; Skisser</div>
+    <div class="eyebrow">06 &nbsp;/&nbsp; Skisser</div>
     <h2>Hvordan kan en grønn kjerne se ut?</h2>
     <div class="prose">
       <p>Det er lett å si «ta vare på det grønne». Det er vanskeligere å se for seg hva det betyr. Her er tre skisser som viser én måte å tenke på.</p>
@@ -597,7 +548,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <li>Lokalhistoriewiki (Norsk lokalhistorisk institutt): <a href="https://lokalhistoriewiki.no/wiki/Gate-_og_veinavn_i_Lillestr%C3%B8m">Gate- og veinavn i Lillestrøm</a>, <a href="https://lokalhistoriewiki.no/wiki/Brandvalsaga_(Lillestr%C3%B8m)">Brandvalsaga</a>.</li>
         <li>Romerikes Blad, 29. oktober 2007, side 4–5, «Slipper å betale eiendomsskatt» (Elisabeth R. Johnsen), tilgjengelig i <a href="https://www.nb.no/items/da8cfee27d1cef4582585794a51b4753?page=3&amp;searchText=Torvgata">Nasjonalbibliotekets avisarkiv (nb.no)</a>.</li>
         <li>Even Saugstad: <a href="https://xn--stafor-9xa.no/turbulente-ar-i-avisa-akershus/">«Turbulente år i avisa Akershus»</a>.</li>
-        <li>Digitalarkivet, folketelling 1910 for Lillestrøm herred og 1900 for Skedsmo herred (se <a href="#1910">«Folketellingen 1910»</a>); <a href="https://snl.no/Akershus_-_avis">Store norske leksikon: Akershus (avis)</a>.</li>
+        <li>Digitalarkivet, folketelling 1910 for Lillestrøm herred og 1900 for Skedsmo herred (se <a href="/kvartal6/historie/#folkene">historiesiden</a>); <a href="https://snl.no/Akershus_-_avis">Store norske leksikon: Akershus (avis)</a>.</li>
         <li><a href="https://snl.no/Lillestr%C3%B8m_-_by">Store norske leksikon: Lillestrøm (by)</a>.</li>
       </ul>
       <h3 style="font-size:22px;margin:28px 0 8px">Omtale i media</h3>

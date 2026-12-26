@@ -190,6 +190,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .open{font:17px/1.55 var(--sans);padding-left:20px;max-width:680px}
 .pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:16px var(--sans);margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
 @media (max-width:820px){.status{grid-template-columns:1fr}}
+
+/* tre bolker: hovedmeny */
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{padding:10px 0}
+.tabs{display:flex;gap:6px;flex-wrap:nowrap}
+.bar nav.tabs a{font:600 15px/1 var(--sans);padding:9px 15px;border-radius:99px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fffdf6}
+.bar nav.tabs a:hover{color:var(--brick);border-color:var(--brick);text-decoration:none}
+.bar nav.tabs a[aria-current="page"]{background:var(--dark);color:var(--dark-ink);border-color:var(--dark)}
+.bar .sub{border-top:1px solid var(--line);background:rgba(255,253,246,.6)}
+.bar .sub .wrap{display:block;padding:0}
+.bar .sub nav{display:flex;gap:20px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:9px 0;font-size:14.5px;scrollbar-width:none}
+.bar .sub nav::-webkit-scrollbar{display:none}
+@media (max-width:820px){
+  .bar .wrap{gap:8px}
+  .bar .brand{font-size:18px}
+  .bar nav.tabs a{padding:8px 11px;font-size:14px}
+}
+@media (max-width:430px){.bar .brand{display:none}.bar .wrap{justify-content:center}}
+/* innganger i toppen */
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;max-width:900px}
+.entry{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:16px 18px;backdrop-filter:blur(3px)}
+.entry:hover{background:rgba(255,255,255,.22);color:#fff;border-color:var(--amber)}
+.entry small{display:block;font:700 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.entry b{display:block;font:400 24px/1.15 var(--serif);letter-spacing:-.01em}
+.entry span{display:block;font:14px/1.45 var(--sans);color:#e8efe6;margin-top:6px}
+@media (max-width:820px){.entries{grid-template-columns:1fr;gap:8px;margin-top:22px}.entry{padding:12px 14px}.entry b{font-size:21px}.entry span{display:none}}
+.btn{display:inline-block;font:600 16px var(--sans);text-decoration:none;background:var(--dark);color:var(--dark-ink);padding:12px 20px;border-radius:99px}
+.btn:hover{background:var(--brick);color:#fff}
 </style>
 </head>
 <body>
@@ -197,16 +225,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="/">Einar Storeng</a>
-    <nav aria-label="På denne siden">
-      <a href="/kvartal6/">← Kvartal 6</a>
-      <a href="#status">Status</a>
-      <a href="#skjedd">Hva har skjedd</a>
-      <a href="#videre">Veien videre</a>
-      <a href="#hvem">Hvem bestemmer</a>
-      <a href="#pavirk">Si din mening</a>
-      <a href="#uavklart">Uavklart</a>
-    </nav>
+    <nav class="tabs" aria-label="Kvartal 6: tre deler"><a href="/kvartal6/">Saken</a><a href="/kvartal6/saksgang/" aria-current="page">Saksgangen</a><a href="/kvartal6/historie/">Historien</a></nav>
   </div>
+  <div class="sub"><div class="wrap">
+    <nav aria-label="På denne siden">
+        <a href="#status">Status</a>
+        <a href="#skjedd">Hva har skjedd</a>
+        <a href="#videre">Veien videre</a>
+        <a href="#hvem">Hvem bestemmer</a>
+        <a href="#pavirk">Si din mening</a>
+        <a href="#uavklart">Uavklart</a>
+    </nav>
+  </div></div>
 </header>
 
 <main>
