@@ -583,7 +583,8 @@ document.querySelectorAll('.epost').forEach(function(e){
 (()=>{const W='https://storeng-tog.einar-storeng.workers.dev';
   const q=new URLSearchParams({side:location.pathname,fra:document.referrer.startsWith(location.origin)?'':document.referrer,
     skjerm:[screen.width,screen.height,devicePixelRatio||1].join(',')});
-  fetch(W+'/besok?'+q,{keepalive:true}).catch(()=>{});})();
+  let skip=false;try{if(location.hash==='#ikke-tell')localStorage.setItem('ikke-tell','1');if(location.hash==='#tell')localStorage.removeItem('ikke-tell');skip=localStorage.getItem('ikke-tell')==='1';}catch(e){}
+  if(!skip)fetch(W+'/besok?'+q,{keepalive:true}).catch(()=>{});})();
 </script>
 </body>
 </html>
